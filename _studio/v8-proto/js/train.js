@@ -83,6 +83,7 @@ export function createTrain(root, ctx) {
     }
     round = {id: M.uid('round'), revision: 0, startedAt: new Date().toISOString(), questionType: M.questionTypeOf(type),
       scope: [...scope], pool, size: review ? pool.length : M.sizeFor(pool.length), review,
+      surface: M.handSurfaceOf(M.prefs.handSurface),
       done: [], checked: 0, question: null, answers: {}, drafts: {}, phase: 'answer', col: 0, cuts: new Map()};
     saveError = null; savedAt = ''; setQuestion(); render();
     if (!isHandwriting()) {
@@ -138,6 +139,7 @@ export function createTrain(root, ctx) {
   async function next() {
     if (!round || operating) return;
     if (isHandwriting()) {
+      if (!round.surface) return;   // 还在问写在哪里
       if (round.phase === 'answer') {
         revealHandwritingAnswer();
         return;
@@ -280,10 +282,31 @@ export function createTrain(root, ctx) {
     return `<span class="tr-dots" aria-hidden="true">${Array.from({length: round.size}, (_, i) =>
       `<i data-s="${i < round.done.length ? (round.done[i].result.score === 4 ? 'ok' : 'miss') : i === n - 1 ? 'now' : ''}"></i>`).join('')}</span>`;
   }
+  // 写在哪里：没选过就在这一轮开头问一次（选择会记住，唱片页题型下面可改）。
+  // 纸上：用户用自己的纸笔，这里不放纸卷，只提示四项；屏幕或触控板：放纸卷。
+  function surfaceAskHTML() {
+    return `<section class="hw hw-ask" data-handwriting data-surface-ask>
+      <h2>${tr('这一轮写在哪里？')}</h2>
+      <div class="hw-ask-btns">
+        <button type="button" data-act="surface" data-surface="paper"><b>${tr('纸上')}</b><small>${tr('用自己的纸笔，这里只放歌、给答案')}</small></button>
+        <button type="button" data-act="surface" data-surface="screen"><b>${tr('屏幕或触控板')}</b><small>${tr('在页面上的纸卷里写')}</small></button>
+      </div>
+      <p class="hw-ask-note">${tr('会记住这次选择，可在唱片页的题型下面改')}</p>
+    </section>`;
+  }
+  function chooseSurface(v) {
+    if (!round || !isHandwriting() || round.surface) return;
+    round.surface = M.handSurfaceOf(v); if (!round.surface) return;
+    M.prefs.handSurface = round.surface; M.savePrefs();
+    render();
+    (root.querySelector('[data-handwriting-paper] canvas') || root.querySelector('[data-act=next]'))?.focus({preventScroll: true});
+  }
   function handwritingHTML() {
+    if (!round.surface) return surfaceAskHTML();
     const last = questionNumber() >= round.size;
-    return `<section class="hw" data-handwriting>
-      <div class="hw-paper" data-handwriting-paper></div>
+    return `<section class="hw" data-handwriting data-surface="${round.surface}">
+      ${round.surface === 'screen' ? '<div class="hw-paper" data-handwriting-paper></div>'
+        : `<div class="hw-offline"><p>${tr('在你的纸上写下：')}</p><ol>${FIELDS.map(({key}) => `<li>${M.FIELD_NAMES[key]}</li>`).join('')}</ol></div>`}
       <div class="hw-answer" data-handwriting-answer hidden></div>
       <footer class="tr-foot"><span class="keys hw-keys"><span class="hw-when-answer">${tr('写完核对答案 · 空格 再听')}</span><span class="hw-when-check">${tr(last ? '对照完回到唱片页 · 空格 再听' : '对照完进入下一首 · 空格 再听')}</span></span><button type="button" class="next" data-act="next" aria-keyshortcuts="Enter">${tr('下一步')}<kbd>Enter</kbd></button></footer>
     </section>`;
@@ -340,7 +363,9 @@ export function createTrain(root, ctx) {
     });
     drawWave(); kick();
     if (isHandwriting()) {
-      unmountPaper = ctx.mountHandwriting?.(root.querySelector('[data-handwriting-paper]'));
+      const paper = root.querySelector('[data-handwriting-paper]');
+      if (paper) unmountPaper = ctx.mountHandwriting?.(paper);
+      else if (!round.surface) root.querySelector('[data-surface]')?.focus({preventScroll: true});
     } else if (round.phase === 'answer') focusCol(round.col);
     else afterFeedback();
     if (ys.open) renderSheet();
@@ -753,6 +778,7 @@ export function createTrain(root, ctx) {
     else if (act === 'play') toggle();
     else if (act === 'submit') submit();
     else if (act === 'next') { if (!isHandwriting() || e.detail <= 1) next(); }
+    else if (act === 'surface') chooseSurface(e.target.closest('[data-surface]')?.dataset.surface);
     else if (act === 'back') ctx.exit();
     else if (act === 'end') finish();
     else if (act === 'cards') toggleSheet();
@@ -821,7 +847,7 @@ export function createTrain(root, ctx) {
     if (e.target.closest?.('.fb-video')) return;   // 焦点在课件视频上：空格、回车、方向键都交给视频
     const digit = /^(?:Digit|Numpad)([0-4])$/.exec(e.code || '')?.[1];
     const k = digit ?? e.key;
-    if (k === ' ') { if (!e.target.closest('.tr-back,.tr-end,.tr-cards,.submit,.next,.g-play,[data-hw]')) { toggle(); e.preventDefault(); } return; }
+    if (k === ' ') { if (!e.target.closest('.tr-back,.tr-end,.tr-cards,.submit,.next,.g-play,[data-hw],[data-surface]')) { toggle(); e.preventDefault(); } return; }
     if (isHandwriting()) return;
     if (round.phase === 'feedback') {
       if (k === 'Escape' && recall) { leaveRecall(); e.preventDefault(); }
@@ -859,7 +885,7 @@ export function createTrain(root, ctx) {
   return {
     start, startReview, restore, active: () => !!round, id: () => isHandwriting() ? null : round?.id,
     info: () => round ? {n: isHandwriting() ? questionNumber() : round.done.length + 1, size: round.size} : null,
-    resume() { if (!isHandwriting()) render(); warmNext(); },
+    resume() { if (!isHandwriting()) render(); else if (!round.surface) root.querySelector('[data-surface]')?.focus({preventScroll: true}); warmNext(); },
     pause() { peeks.hide(); hideSheet(false); playback.pause({release: true}); stopVideo(); coolNext(); if (round && !operating) saveDraft(); },
     async discard() {
       if (operating) throw Error(tr('正在保存，请稍后再切换轮次。'));

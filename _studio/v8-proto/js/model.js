@@ -149,12 +149,16 @@ prefs.demo = 'real'; // 正常使用始终展示真实记录，旧示意偏好�
 if (![10, 20, 'all', 'custom'].includes(prefs.size)) prefs.size = 10;
 export const questionTypeOf = type => ['choice', 'written', 'handwritten'].includes(type) ? type : 'choice';
 prefs.questionType = questionTypeOf(prefs.questionType);
+// 手写作答写在哪里：自己的纸上（paper），或页面上的纸卷（screen，手指、笔、触控板、鼠标）。没选过为 null，第一轮开始时再问。
+export const handSurfaceOf = v => v === 'paper' || v === 'screen' ? v : null;
+prefs.handSurface = handSurfaceOf(prefs.handSurface);
 prefs.custom = Math.max(1, Math.min(tracks.length, Math.round(+prefs.custom) || 15));
 export const sizeFor = n => prefs.size === 'all' ? n : Math.max(1, Math.min(n, prefs.size === 'custom' ? prefs.custom : prefs.size));
 prefs.scope = restoreDeckSelection(prefs.scope, lectureIdsNow, savedPrefs?.catalogDeckIds ?? [1, 2, 3, 4, 5, 6, 7]);
 if (!prefs.scope.length) prefs.scope = lectureIdsNow.slice();
 prefs.catalogDeckIds = lectureIdsNow.slice();
-export function savePrefs() { try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch { emit('prefs-error'); } }
+// 回归测试页不读真实偏好，也不写回去（否则跑一次测试就把这台浏览器的设置冲掉）
+export function savePrefs() { if (testing) return; try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch { emit('prefs-error'); } }
 
 export const store = new LearningStore(testing ? uid('v8-proto-ui-test') : undefined);
 let rounds = [], refreshTail = Promise.resolve();

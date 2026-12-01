@@ -911,6 +911,7 @@ export async function initExplore(ctx) {
         <button class="drop-btn" id="startRound"><span>${dropLabel(pool)}</span><kbd>${tr('进入听辨 →')}</kbd></button>
         ${M.unfinished().length ? `<button class="resume-round" data-resume="${M.unfinished()[0].id}">${tr('继续未完成的一轮 · 已答 {a} / {b} 首 →', {a: M.unfinished()[0].entries.length, b: M.unfinished()[0].size})}</button>` : ''}
         <div class="seg question-types" role="group" aria-label="${tr('题型')}"><button data-type="choice" aria-pressed="${M.prefs.questionType === 'choice'}">${tr('选择题')}</button><button data-type="written" aria-pressed="${M.prefs.questionType === 'written'}">${tr('填空题')}</button><button data-type="handwritten" aria-pressed="${M.prefs.questionType === 'handwritten'}">${tr('手写作答')}</button></div>
+        ${M.prefs.questionType === 'handwritten' ? `<div class="seg hand-surface" role="group" aria-label="${tr('写在哪里')}"><button data-surface="paper" aria-pressed="${M.prefs.handSurface === 'paper'}">${tr('纸上')}</button><button data-surface="screen" aria-pressed="${M.prefs.handSurface === 'screen'}">${tr('屏幕或触控板')}</button></div>` : ''}
         <div class="p-opts">
           <div class="seg" role="group" aria-label="${tr('一轮几首')}">${[[10, tr('{n} 首', {n: 10})], [20, tr('{n} 首', {n: 20})], ['all', tr('全部听完')], ['custom', tr('自定义')]].map(([v, t]) => `<button data-size="${v}" aria-pressed="${M.prefs.size === v}">${t}</button>`).join('')}</div>
           ${M.prefs.size === 'custom' ? `<label class="p-custom">${tr('每轮')} <input id="customSize" type="number" inputmode="numeric" min="1" max="${pool}" value="${Math.min(M.prefs.custom, pool)}" aria-label="${tr('自定义每轮首数')}"> ${tr('首')} <span>${tr('（最多 {n}）', {n: pool})}</span></label>` : ''}
@@ -975,6 +976,7 @@ export async function initExplore(ctx) {
     if (fig && b.hasAttribute('data-vid-retry')) return retryVideo(fig);
     if (fig && b.dataset.vidQ) return setVideoQuality(fig, b.dataset.vidQ);
     if (b.dataset.resume) return ctx.resumeRound(b.dataset.resume);
+    if (b.dataset.surface) { M.prefs.handSurface = M.handSurfaceOf(b.dataset.surface); M.savePrefs(); renderPanel(); panel.querySelector(`[data-surface="${b.dataset.surface}"]`)?.focus(); return; }
     if (b.dataset.type) { M.prefs.questionType = b.dataset.type; M.savePrefs(); renderPanel(); panel.querySelector(`[data-type="${b.dataset.type}"]`)?.focus(); return; }
     if (b.id === 'startRound') return ctx.startRound(M.prefs.scope, b);
     if (b.id === 'backOver') return backOver();

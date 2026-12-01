@@ -1166,6 +1166,23 @@ body:not([data-room=disc]) .top{background:var(--bg);box-shadow:0 1px 0 var(--fa
 .hw-cover{width:auto;height:auto;max-width:160px;max-height:160px;margin-top:12px;box-shadow:0 1px 0 rgba(22,19,15,.25),0 10px 24px rgba(22,19,15,.16)}
 .hw-cover[data-shape=round]{border-radius:50%;width:150px;height:150px;object-fit:cover}
 .hw-lec{font-size:12.5px;color:var(--dim);margin-top:10px}
+/* 写在哪里：唱片页题型下面的第二行；没选过时在一轮开头问一次 */
+.hand-surface{display:flex;width:max-content;max-width:100%;margin-top:8px;font-size:13px}
+.hw-ask{padding-top:28px}
+.hw-ask h2{font-size:22px;font-weight:700}
+.hw-ask-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px;max-width:720px}
+.hw-ask-btns button{border:1px solid var(--faint);border-top:1.5px solid var(--ink);padding:16px 18px 18px;border-radius:2px;display:flex;flex-direction:column;gap:6px;min-height:96px}
+.hw-ask-btns button:hover{background:var(--wash)}
+.hw-ask-btns b{font-size:17px}
+.hw-ask-btns small{font-size:13px;color:var(--dim);line-height:1.5}
+.hw-ask-note{font-size:12px;color:var(--dim);margin-top:12px}
+/* 纸上：页面只提示四项的顺序，和答案行对应 */
+.hw-offline{margin-top:18px;border-top:1.5px solid var(--ink);padding-top:12px}
+.hw-offline p{font-size:13px;color:var(--dim)}
+.hw-offline ol{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:10px;counter-reset:hw}
+.hw-offline li{counter-increment:hw;font-size:16px;font-weight:600;border:1px solid var(--faint);border-radius:2px;padding:8px 14px 8px 10px;display:flex;gap:8px;align-items:baseline}
+.hw-offline li::before{content:counter(hw);font:600 11px/1 var(--num);color:var(--dim)}
+@media (max-width:860px){.hw-ask{padding-top:16px}.hw-ask h2{font-size:19px}.hw-ask-btns{grid-template-columns:1fr}.hw-ask-btns button{min-height:0}.hw-offline li{font-size:15px;padding:7px 12px 7px 9px}}
 /* 核对时答案把「下一步」挤到屏幕下面：手写页的页脚始终贴底（手机上本来就贴底） */
 .hw .tr-foot{position:sticky;bottom:0;background:var(--paper);padding-bottom:calc(12px + env(safe-area-inset-bottom));z-index:2}
 .hw-when-check{display:none}

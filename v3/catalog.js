@@ -1,5 +1,6 @@
 import {lecture8, lecture8Styles, lecture8Tracks} from './lecture8.js';
 import {lecture9, lecture9Styles, lecture9Tracks} from './lecture9.js';
+import {lecture10, lecture10Styles, lecture10Tracks} from './lecture10.js';
 
 export function courseMediaUrl(deck, path) {
   const lecture = catalog.lectures.find(lecture => lecture.id === deck);
@@ -59,7 +60,8 @@ export const catalog = {
       "count": 20
     },
     lecture8,
-    lecture9
+    lecture9,
+    lecture10
   ],
   "styles": [
     {
@@ -243,7 +245,8 @@ export const catalog = {
       "ko": "틴 팬 앨리"
     },
     ...lecture8Styles,
-    ...lecture9Styles
+    ...lecture9Styles,
+    ...lecture10Styles
   ],
   "tracks": [
     {
@@ -2033,18 +2036,20 @@ export const catalog = {
       "albumIds": []
     },
     ...lecture8Tracks,
-    ...lecture9Tracks
+    ...lecture9Tracks,
+    ...lecture10Tracks
   ],
   "audit": {
-    "date": "2026-11-27",
-    "decks": 9,
-    "slides": 125,
-    "audio_objects": 91,
-    "video_objects": 10,
-    "exported_audio_files": 101,
-    "training_versions": 100,
+    "date": "2026-12-01",
+    "decks": 10,
+    "slides": 138,
+    "audio_objects": 109,
+    "video_objects": 11,
+    "exported_audio_files": 120,
+    "training_versions": 119,
     "unresolved_audio_labels": 19,
     "lecture8_year_conflicts": 2,
+    "lecture10_year_conflicts": 2,
     "external_links": 0,
     "unreferenced_media": 0
   },

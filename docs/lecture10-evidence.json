@@ -1,0 +1,1249 @@
+{
+  "keySha256": "7783e1096dfdd71f21317c37047a8823329a3b4c0d653a2d06cef01a83c07949",
+  "pageCount": 13,
+  "playableAudioObjects": 18,
+  "playableVideoObjects": 1,
+  "method": "逐页定位 Keynote 的音频与视频对象，以 IWA 媒体引用定位 Data 文件；试听对照依据多个短窗口的波形或频谱、以及对应时间间隔。试听只用于核对，成品来自课件。",
+  "mediaCommit": "285e4429e1dac44c2fae1375a77a1316423f7133",
+  "video": {
+    "file": "L10_S10.mp4",
+    "trackId": "t109",
+    "slide": 10,
+    "slideLabel": "Grandmaster Flash & The Furious Five - The Message (Official Video)",
+    "objectId": "1361",
+    "scoreEvidence": {
+      "slide": 9,
+      "genre": "힙합 (Hip Hop)",
+      "song": "그랜드 마스터 플래시와 퓨리어스 파이브의 <메시지 The Message>(‘82)"
+    },
+    "poster": "assets/video-posters/t109.jpg",
+    "modes": {
+      "480": {
+        "duration": 359.305578,
+        "width": 648,
+        "height": 480,
+        "bytes": 30641354,
+        "kbps": 682,
+        "headerBytes": 288224,
+        "audioCodec": "aac",
+        "videoCodec": "h264",
+        "sha256": "bcf0463f2fafd1c99a228a23597bc4a9d789beebb98720a72f45f1291914ce42"
+      },
+      "360": {
+        "duration": 359.305578,
+        "width": 486,
+        "height": 360,
+        "bytes": 17530463,
+        "kbps": 390,
+        "headerBytes": 298306,
+        "audioCodec": "aac",
+        "videoCodec": "h264",
+        "sha256": "d38251e2176893b0aea2e0fe33151b5fbba60b032ea2df9216eae5abf3c6cd50"
+      },
+      "240": {
+        "duration": 359.305578,
+        "width": 324,
+        "height": 240,
+        "bytes": 11604200,
+        "kbps": 258,
+        "headerBytes": 296149,
+        "audioCodec": "aac",
+        "videoCodec": "h264",
+        "sha256": "9d159234f33d97fc88987818b2904f033349adef46b4793b2c425f26d76faa62"
+      }
+    }
+  },
+  "tracks": [
+    {
+      "duration": 168.414,
+      "original": "Data/media1-13.mp3",
+      "embeddedSha256": "0daaaddf1bd2c7f6f8dd0b969a82bb61ca69c5ca09808c9b698fad95e907cc10",
+      "primarySha256": "8cbdb4d1d5f8606a4f950609be32f977751537ff811156e43b2eb57ddd6b6717",
+      "sdSha256": "a2f576c81f2ddc37f05f2278a7c8f3eb8849011756fe8a78a4edd4f3561e2ab9",
+      "liteSha256": "4230dd33d952558679fe244115f9920d0a18aa5b2923204b5700c0a789040a97",
+      "sourceTags": {},
+      "hd": 320,
+      "sd": 64,
+      "trackId": "t102",
+      "page": 4,
+      "objectId": "899",
+      "objectLabel": "그림 7",
+      "inPoint": 0.0,
+      "outPoint": 168.41434,
+      "scoringYear": 1970,
+      "releaseYear": 1970,
+      "originalAudioStreamPreserved": true,
+      "checkedBy": {
+        "trackId": 785232521,
+        "trackName": "Paranoid",
+        "artistName": "Black Sabbath",
+        "collectionName": "Paranoid",
+        "trackViewUrl": "https://music.apple.com/us/album/paranoid/785232473?i=785232521&uo=4",
+        "match": [
+          [
+            0.977,
+            45.02,
+            2
+          ],
+          [
+            0.965,
+            53.02,
+            10
+          ],
+          [
+            0.99,
+            64.02,
+            21
+          ]
+        ]
+      },
+      "cover": "https://music.apple.com/us/album/paranoid/785232473?i=785232521&uo=4",
+      "sources": [
+        {
+          "label": "第 10 讲课件",
+          "deck": 10,
+          "slide": 4,
+          "media": "Data/media1-13.mp3"
+        },
+        {
+          "label": "Rhino · Paranoid 发行档案",
+          "url": "https://media.rhino.com/press-release/black-sabbath-paranoid"
+        },
+        {
+          "label": "发行方试听",
+          "url": "https://music.apple.com/us/album/paranoid/785232473?i=785232521&uo=4"
+        }
+      ]
+    },
+    {
+      "duration": 367.409,
+      "original": "Data/media2-14.mp3",
+      "embeddedSha256": "e98d97eb3885ffd95b200ac73d6d07ca94884ac766cbd1318c23413a76f1a3ae",
+      "primarySha256": "c2f54be80a08a1e03c048c3caff7d01e020368d16d05599894db28241a6481d9",
+      "sdSha256": "47a6619e12aa766fdb77af1554595acaea8df0b7b73d36a2b9b97215ff24912b",
+      "liteSha256": "d57e24e7959605698039431d3f5d6bba631f860ac01e2b29fd2ac3557909037f",
+      "sourceTags": {},
+      "hd": 320,
+      "sd": 64,
+      "trackId": "t103",
+      "page": 4,
+      "objectId": "900",
+      "objectLabel": "그림 8",
+      "inPoint": 0.0,
+      "outPoint": 367.40933,
+      "scoringYear": 1972,
+      "releaseYear": 1972,
+      "originalAudioStreamPreserved": true,
+      "checkedBy": {
+        "trackId": 1728547735,
+        "trackName": "Highway Star (2024 Remaster)",
+        "artistName": "Deep Purple",
+        "collectionName": "Machine Head (Super Deluxe)",
+        "trackViewUrl": "https://music.apple.com/us/album/highway-star-2024-remaster/1728547546?i=1728547735&uo=4",
+        "match": [
+          [
+            0.974,
+            55.19,
+            2
+          ],
+          [
+            0.979,
+            63.19,
+            10
+          ],
+          [
+            0.983,
+            74.19,
+            21
+          ]
+        ]
+      },
+      "cover": "https://music.apple.com/us/album/highway-star/1099334597?i=1099334871&uo=4",
+      "sources": [
+        {
+          "label": "第 10 讲课件",
+          "deck": 10,
+          "slide": 4,
+          "media": "Data/media2-14.mp3"
+        },
+        {
+          "label": "Rhino · Machine Head 的录制",
+          "url": "https://www.rhino.com/article/march-1972-deep-purple-release-machine-head"
+        },
+        {
+          "label": "发行方试听",
+          "url": "https://music.apple.com/us/album/highway-star-2024-remaster/1728547546?i=1728547735&uo=4"
+        }
+      ]
+    },
+    {
+      "duration": 208.771,
+      "original": "Data/media3-15.mp3",
+      "embeddedSha256": "ddd8351c189df362835329bad3b9e92710ddd3ec99e372aefae5dcac8f33069a",
+      "primarySha256": "aa1d407973dec62f4229e255b5e80b9a8be1d8699361e44a9d08fb12a48a68ed",
+      "sdSha256": "9dbec246c7a3c4594a387d0749d9e2004a570fce96e64d2a0eb8dbf3e609200a",
+      "liteSha256": "43b4d96e71a80d34c0888768d1e936e8e2a6b897f20b3865e2f17db5df4386fd",
+      "sourceTags": {},
+      "hd": 320,
+      "sd": 64,
+      "trackId": "t104",
+      "page": 4,
+      "objectId": "901",
+      "objectLabel": "그림 9",
+      "inPoint": 0.0,
+      "outPoint": 208.77061,
+      "scoringYear": 1972,
+      "releaseYear": 1972,
+      "originalAudioStreamPreserved": true,
+      "checkedBy": "第 4 页按纵向位置进行媒体与曲目映射；保留课件实际音源，未找到时间序列一致的发行方试听。",
+      "cover": "https://alicecooper.com/music/schools-out/",
+      "sources": [
+        {
+          "label": "第 10 讲课件",
+          "deck": 10,
+          "slide": 4,
+          "media": "Data/media3-15.mp3"
+        },
+        {
+          "label": "Alice Cooper 官方 · School’s Out",
+          "url": "https://alicecooper.com/music/schools-out/"
+        },
+        {
+          "label": "乐队口述 · School’s Out 的创作",
+          "url": "https://alicecooper.com/were-the-kids-in-the-back-of-the-class-an-oral-history-of-alice-coopers-schools-out/"
+        }
+      ]
+    },
+    {
+      "duration": 484.92,
+      "original": "Data/media4-17.mp3",
+      "embeddedSha256": "7809b8a7964c84a5aaf462b26eef10036f5292ea979e77e62a5f8688b018b6cf",
+      "primarySha256": "a255137902f3595c5e6b94da0e406f7663e6f12d2bec8f97d6bbd56f4fc20e32",
+      "sdSha256": "373c58aae0557e4facd724846fff06490443e411389fccb5d9fde09a8beb0a82",
+      "liteSha256": null,
+      "sourceTags": {
+        "artist": "Jana",
+        "title": "Stairway to Heaven"
+      },
+      "hd": 128,
+      "sd": 64,
+      "trackId": "t105",
+      "page": 4,
+      "objectId": "919",
+      "objectLabel": "Stairway to Heaven (Remaster)",
+      "inPoint": 0.0,
+      "outPoint": 484.92,
+      "scoringYear": 1973,
+      "releaseYear": 1971,
+      "originalAudioStreamPreserved": true,
+      "checkedBy": {
+        "trackId": 674272186,
+        "trackName": "Stairway to Heaven",
+        "artistName": "Led Zeppelin",
+        "collectionName": "Led Zeppelin IV",
+        "trackViewUrl": "https://music.apple.com/us/album/stairway-to-heaven/674271135?i=674272186&uo=4",
+        "match": [
+          [
+            0.993,
+            254.17,
+            2
+          ],
+          [
+            0.991,
+            262.17,
+            10
+          ],
+          [
+            0.99,
+            273.17,
+            21
+          ]
+        ]
+      },
+      "cover": "https://music.apple.com/us/album/stairway-to-heaven/674271135?i=674272186&uo=4",
+      "sources": [
+        {
+          "label": "第 10 讲课件",
+          "deck": 10,
+          "slide": 4,
+          "media": "Data/media4-17.mp3"
+        },
+        {
+          "label": "Led Zeppelin 官方唱片目录 · 1971 年专辑",
+          "url": "https://discography.ledzeppelin.com/lz4"
+        },
+        {
+          "label": "发行方试听",
+          "url": "https://music.apple.com/us/album/stairway-to-heaven/674271135?i=674272186&uo=4"
+        }
+      ]
+    },
+    {
+      "duration": 261.36,
+      "original": "Data/media5-20.mp3",
+      "embeddedSha256": "6c019c72665d588d461dae4b2ae7249c4bb72f0d2b092162f109d088d2f045fe",
+      "primarySha256": "c3844ca77758f0e6841a9f292d1ae5dc3b6e63cd528c61568ea593d2627402b7",
+      "sdSha256": "d2d5d038360dcbdce7d7ee2f5b85d1270b6c4e3e8dce717f6fab28c59b29bdaf",
+      "liteSha256": null,
+      "sourceTags": {
+        "title": "Talking Heads - Psycho Killer (Official Audio)"
+      },
+      "hd": 128,
+      "sd": 64,
+      "trackId": "t106",
+      "page": 5,
+      "objectId": "988",
+      "objectLabel": "Talking Heads - Psycho Killer (Official Audio)",
+      "inPoint": 0.0,
+      "outPoint": 261.36,
+      "scoringYear": 1977,
+      "releaseYear": 1977,
+      "originalAudioStreamPreserved": true,
+      "checkedBy": {
+        "trackId": 1765808258,
+        "trackName": "Psycho Killer (2024 Remaster)",
+        "artistName": "Talking Heads",
+        "collectionName": "Talking Heads: 77 (Super Deluxe Edition) [2024 Remaster]",
+        "trackViewUrl": "https://music.apple.com/us/album/psycho-killer-2024-remaster/1765808245?i=1765808258&uo=4",
+        "match": [
+          [
+            0.347,
+            37.98,
+            2
+          ],
+          [
+            0.274,
+            45.99,
+            10
+          ],
+          [
+            0.332,
+            57.0,
+            21
+          ]
+        ]
+      },
+      "cover": "https://music.apple.com/us/album/psycho-killer-lp-version/120135545?i=120135389&uo=4",
+      "sources": [
+        {
+          "label": "第 10 讲课件",
+          "deck": 10,
+          "slide": 5,
+          "media": "Data/media5-20.mp3"
+        },
+        {
+          "label": "Rhino · Talking Heads: 77",
+          "url": "https://www.rhino.com/article/talking-heads-77-turns-40"
+        },
+        {
+          "label": "Rhino · 原专辑与 2024 年再版曲目",
+          "url": "https://www.rhino.com/article/talking-heads-reveal-extensive-talking-heads-77-super-deluxe-edition"
+        },
+        {
+          "label": "发行方试听",
+          "url": "https://music.apple.com/us/album/psycho-killer-2024-remaster/1765808245?i=1765808258&uo=4"
+        }
+      ]
+    },
+    {
+      "duration": 348.072,
+      "original": "Data/media6-23.mp3",
+      "embeddedSha256": "377aec662cff802de4e4114af75b2adab1bc7a3b5a534ffdc5e4fd1e99ab53ab",
+      "primarySha256": "1f1e2cc7fdf3fd533f11fadbfe0814f4d4334bd1ebcaa3b675f676cde4650300",
+      "sdSha256": "ae1fb564b9a573f443a6ee2a506a8fe20fdec94cfa1d26830f84ba202579bee0",
+      "liteSha256": null,
+      "sourceTags": {
+        "artist": "Parliament",
+        "title": "Give Up the Funk"
+      },
+      "hd": 128,
+      "sd": 64,
+      "trackId": "t107",
+      "page": 6,
+      "objectId": "1059",
+      "objectLabel": "Parliament - Give Up The Funk (Tear The Roof Off The Sucker)",
+      "inPoint": 0.0,
+      "outPoint": 348.072,
+      "scoringYear": 1975,
+      "releaseYear": 1975,
+      "originalAudioStreamPreserved": true,
+      "checkedBy": {
+        "trackId": 1440838031,
+        "trackName": "Give up the Funk (Tear the Roof Off the Sucker)",
+        "artistName": "Parliament",
+        "collectionName": "Mothership Connection",
+        "trackViewUrl": "https://music.apple.com/us/album/give-up-the-funk-tear-the-roof-off-the-sucker/1440837684?i=1440838031&uo=4",
+        "match": [
+          [
+            0.968,
+            47.03,
+            2
+          ],
+          [
+            0.975,
+            55.03,
+            10
+          ],
+          [
+            0.973,
+            66.03,
+            21
+          ]
+        ]
+      },
+      "cover": "https://music.apple.com/us/album/give-up-the-funk-tear-the-roof-off-the-sucker/1440837684?i=1440838031&uo=4",
+      "sources": [
+        {
+          "label": "第 10 讲课件",
+          "deck": 10,
+          "slide": 6,
+          "media": "Data/media6-23.mp3"
+        },
+        {
+          "label": "Universal Music · Mothership Connection",
+          "url": "https://www.udiscovermusic.com/stories/parliament-mothership-connection-album/"
+        },
+        {
+          "label": "发行方试听",
+          "url": "https://music.apple.com/us/album/give-up-the-funk-tear-the-roof-off-the-sucker/1440837684?i=1440838031&uo=4"
+        }
+      ]
+    },
+    {
+      "duration": 280.944,
+      "original": "Data/media7-28.mp3",
+      "embeddedSha256": "ea9de391eb6a2e8d67de4a2befd9b56bfb039e552d97e97709c51e50fba093c0",
+      "primarySha256": "d18cd764eba18c5eca364257dfe39ad479e2ac727b56e11d7d4a377b0bce9573",
+      "sdSha256": "e145624ac1fc9af385a82e3be7199098ac2acb6d2aef14f61daf8828c7c68f7e",
+      "liteSha256": null,
+      "sourceTags": {
+        "artist": "Steel Drum Island",
+        "title": "I Shot The Sheriff (Bob Marley)"
+      },
+      "hd": 128,
+      "sd": 64,
+      "trackId": "t108",
+      "page": 8,
+      "objectId": "1179",
+      "objectLabel": "I Shot The Sheriff (1973) - Bob Marley & The Wailers",
+      "inPoint": 0.0,
+      "outPoint": 280.944,
+      "scoringYear": 1973,
+      "releaseYear": 1973,
+      "originalAudioStreamPreserved": true,
+      "checkedBy": {
+        "trackName": "I Shot the Sheriff",
+        "artistName": "The Wailers",
+        "trackId": 1445754507,
+        "collectionName": "Burnin' (Deluxe Edition)",
+        "trackViewUrl": "https://music.apple.com/us/album/i-shot-the-sheriff/1445753887?i=1445754507&uo=4",
+        "spectral": [
+          [
+            2,
+            0.991,
+            46.86
+          ],
+          [
+            10,
+            0.99,
+            54.86
+          ],
+          [
+            20,
+            0.988,
+            64.86
+          ]
+        ]
+      },
+      "cover": "https://music.apple.com/us/album/i-shot-the-sheriff-remastered-2001/1440821911?i=1440822312&uo=4",
+      "sources": [
+        {
+          "label": "第 10 讲课件",
+          "deck": 10,
+          "slide": 8,
+          "media": "Data/media7-28.mp3"
+        },
+        {
+          "label": "Bob Marley 官方 · The Wailers 历史",
+          "url": "https://www.bobmarley.com/history/"
+        },
+        {
+          "label": "Bob Marley 官方唱片 · Burnin’",
+          "url": "https://shop.bobmarley.com/products/burnin-lp"
+        },
+        {
+          "label": "发行方试听",
+          "url": "https://music.apple.com/us/album/i-shot-the-sheriff/1445753887?i=1445754507&uo=4"
+        }
+      ]
+    },
+    {
+      "duration": 359.306,
+      "original": "Data/media8-33.mp4",
+      "embeddedSha256": "c23e0eb1b73e5eafa2827cdb5d89c5bc9279ca691fb0cc96cf3a38e5ad00e770",
+      "primarySha256": "19b56df862b7f7ea67a120243fd1e9518c8438015163ae6b9af7ab1de4343ffc",
+      "sdSha256": "18ee9be86db3dbe80189f41e2f775b3496b16c56867106dd0085aeb7cecbdce0",
+      "liteSha256": null,
+      "sourceTags": {},
+      "hd": 128,
+      "sd": 64,
+      "trackId": "t109",
+      "page": 10,
+      "objectId": "1361",
+      "objectLabel": "Grandmaster Flash & The Furious Five - The Message (Official Video)",
+      "inPoint": 0.0,
+      "outPoint": 359.28,
+      "scoringYear": 1982,
+      "releaseYear": 1982,
+      "originalAudioStreamPreserved": false,
+      "checkedBy": {
+        "trackId": 59389711,
+        "trackName": "The Message",
+        "artistName": "Grandmaster Flash & The Furious Five",
+        "collectionName": "The Message",
+        "trackViewUrl": "https://music.apple.com/us/album/the-message/59389719?i=59389711&uo=4",
+        "match": [
+          [
+            0.231,
+            174.34,
+            2
+          ],
+          [
+            0.292,
+            354.21,
+            10
+          ],
+          [
+            0.22,
+            11.93,
+            21
+          ]
+        ],
+        "spectral": [
+          [
+            2,
+            0.919,
+            26.3
+          ],
+          [
+            10,
+            0.911,
+            34.3
+          ],
+          [
+            20,
+            0.894,
+            44.32
+          ]
+        ]
+      },
+      "cover": "https://music.apple.com/us/album/the-message/59389719?i=59389711&uo=4",
+      "sources": [
+        {
+          "label": "第 10 讲课件",
+          "deck": 10,
+          "slide": 10,
+          "media": "Data/media8-33.mp4"
+        },
+        {
+          "label": "美国国会图书馆 · The Message 的录制",
+          "url": "https://www.loc.gov/static/programs/national-recording-preservation-board/documents/TheMessage.pdf"
+        },
+        {
+          "label": "Rhino · 1982 年专辑 The Message",
+          "url": "https://www.rhino.com/product/the-message"
+        },
+        {
+          "label": "发行方试听",
+          "url": "https://music.apple.com/us/album/the-message/59389719?i=59389711&uo=4"
+        }
+      ]
+    },
+    {
+      "duration": 195.814,
+      "original": "Data/media12-39.MP3",
+      "embeddedSha256": "c9f207531211742f87b287751d93b5cfae36caf1f92c54fc7fe3fd89e721aa85",
+      "primarySha256": "e0368c90673e631eea24668bf0e7fc884bd887b57b41bc561154caebb992713a",
+      "sdSha256": "4e61b2d29652399d42227c732ba57fbfd3e191aa019ff534f5c1ccd042ea7b3e",
+      "liteSha256": null,
+      "sourceTags": {},
+      "hd": 128,
+      "sd": 64,
+      "trackId": "t110",
+      "page": 11,
+      "objectId": "1389",
+      "objectLabel": "아씨-이미자 (TBC연속극 주제가) LP music  (1970.09.19) 지구 JLS-120403) - 320",
+      "inPoint": 0.0,
+      "outPoint": 195.81387,
+      "scoringYear": 1970,
+      "releaseYear": 1970,
+      "originalAudioStreamPreserved": true,
+      "checkedBy": "媒体对象标注演唱者、剧名与 LP 编号，所附发行封套含此主题歌；未锁定与本音源同一压片。",
+      "cover": "https://lpcafe.co.kr/shop/shopdetail.html?branduid=6429",
+      "sources": [
+        {
+          "label": "第 10 讲课件",
+          "deck": 10,
+          "slide": 11,
+          "media": "Data/media12-39.MP3"
+        },
+        {
+          "label": "韩国学中央研究院 · 大众歌谣",
+          "url": "https://encykorea.aks.ac.kr/Article/E0014802"
+        },
+        {
+          "label": "Bugs · 1970 年代韩国音乐资料",
+          "url": "https://music.bugs.co.kr/musicpost/NR7ULU5MUOOZQBNWOI1I"
+        }
+      ]
+    },
+    {
+      "duration": 176.356,
+      "original": "Data/media9-36.MP3",
+      "embeddedSha256": "148d32ce203796e4cf227782cc7077b24b95e5a38b26e5d2efd5c8bf4c242516",
+      "primarySha256": "62491f47293671778b32a1af0de79cdfed0ece64100dd29ed87011af42f088f9",
+      "sdSha256": "b7776e147a2dfd9c2872ccafe0db60bf714889165f4a9237962b5563688665a4",
+      "liteSha256": null,
+      "sourceTags": {},
+      "hd": 128,
+      "sd": 64,
+      "trackId": "t111",
+      "page": 11,
+      "objectId": "1368",
+      "objectLabel": "나훈아 - 고향역 (1972) - 320",
+      "inPoint": 0.0,
+      "outPoint": 176.35556,
+      "scoringYear": 1972,
+      "releaseYear": 1972,
+      "originalAudioStreamPreserved": true,
+      "checkedBy": {
+        "trackName": "The Station in My Hometown",
+        "artistName": "Na Hoon-A",
+        "trackId": 1678031214,
+        "collectionName": "Yesterday",
+        "trackViewUrl": "https://music.apple.com/us/album/the-station-in-my-hometown/1678031024?i=1678031214&uo=4",
+        "spectral": [
+          [
+            2,
+            0.989,
+            43.56
+          ],
+          [
+            10,
+            0.995,
+            51.56
+          ],
+          [
+            20,
+            0.992,
+            61.56
+          ]
+        ]
+      },
+      "cover": "https://www.lpcafe.co.kr/m/product.html?branduid=8868",
+      "sources": [
+        {
+          "label": "第 10 讲课件",
+          "deck": 10,
+          "slide": 11,
+          "media": "Data/media9-36.MP3"
+        },
+        {
+          "label": "1972 年唱片实物 · 고향역／꿈속의 고향",
+          "url": "https://www.lpcafe.co.kr/m/product.html?branduid=8868"
+        },
+        {
+          "label": "Bugs · 1972 年歌谣资料和唱片曲目",
+          "url": "https://music.bugs.co.kr/musicpd/albumview/6817"
+        },
+        {
+          "label": "发行方试听",
+          "url": "https://music.apple.com/us/album/the-station-in-my-hometown/1678031024?i=1678031214&uo=4"
+        }
+      ]
+    },
+    {
+      "duration": 212.997,
+      "original": "Data/media10-37.MP3",
+      "embeddedSha256": "e7254f4ffa28141c993395c346c3c58a78a74c309d182150b444d9cb70cc6ac2",
+      "primarySha256": "5f19be8650c97264af60217e45c180c66ca979f4677c78ab380bfda5d7bab734",
+      "sdSha256": "05420fe8376733ab4074bb3dde1d0a8d8794560926cb16957aa862955459f8b9",
+      "liteSha256": null,
+      "sourceTags": {},
+      "hd": 128,
+      "sd": 64,
+      "trackId": "t112",
+      "page": 11,
+      "objectId": "1370",
+      "objectLabel": "찻집의 고독  -  나훈아 - 320",
+      "inPoint": 0.0,
+      "outPoint": 212.99664,
+      "scoringYear": 1972,
+      "releaseYear": 1972,
+      "originalAudioStreamPreserved": true,
+      "checkedBy": "课件媒体对象明确标注歌名与演唱者，1972 年唱片曲目可核实；未锁定剪辑或压片。",
+      "cover": "https://music.bugs.co.kr/album/360972",
+      "sources": [
+        {
+          "label": "第 10 讲课件",
+          "deck": 10,
+          "slide": 11,
+          "media": "Data/media10-37.MP3"
+        },
+        {
+          "label": "Oasis 数字复原 · 나훈아 히트 앨범 8집",
+          "url": "https://music.bugs.co.kr/album/360972"
+        },
+        {
+          "label": "韩国学中央研究院 · 大众歌谣",
+          "url": "https://encykorea.aks.ac.kr/Article/E0014802"
+        }
+      ]
+    },
+    {
+      "duration": 144.707,
+      "original": "Data/media11-38.MP3",
+      "embeddedSha256": "08c65012ce3aeb7fb7c3d8c8a08539c6feba6170cbf5cb0457ec4554d8d4d08f",
+      "primarySha256": "9d578daf8d8a8e16601cbd69edb5beab88d1a7856e1443f7f434bc441e42c55c",
+      "sdSha256": "82ee455673e73d5945b3103fa7216272a326e94817350f356320758c57b064b2",
+      "liteSha256": null,
+      "sourceTags": {},
+      "hd": 128,
+      "sd": 64,
+      "trackId": "t113",
+      "page": 11,
+      "objectId": "1372",
+      "objectLabel": "님과 함께 - 남진 - [1972년][노래한잔] - 320",
+      "inPoint": 0.0,
+      "outPoint": 144.70676,
+      "scoringYear": 1972,
+      "releaseYear": 1972,
+      "originalAudioStreamPreserved": true,
+      "checkedBy": {
+        "trackName": "With My Love",
+        "artistName": "Nam Jin",
+        "trackId": 1598831795,
+        "collectionName": "Golden Album",
+        "trackViewUrl": "https://music.apple.com/us/album/with-my-love/1598831767?i=1598831795&uo=4",
+        "spectral": [
+          [
+            2,
+            0.989,
+            47.1
+          ],
+          [
+            10,
+            0.985,
+            55.1
+          ],
+          [
+            20,
+            0.988,
+            65.1
+          ]
+        ]
+      },
+      "cover": "https://music.apple.com/us/album/with-my-love/1598831767?i=1598831795&uo=4",
+      "sources": [
+        {
+          "label": "第 10 讲课件",
+          "deck": 10,
+          "slide": 11,
+          "media": "Data/media11-38.MP3"
+        },
+        {
+          "label": "Bugs · 1970 年代韩国音乐资料",
+          "url": "https://music.bugs.co.kr/musicpost/NR7ULU5MUOOZQBNWOI1I"
+        },
+        {
+          "label": "Bugs · 1972 年歌谣资料和唱片曲目",
+          "url": "https://music.bugs.co.kr/musicpd/albumview/6817"
+        },
+        {
+          "label": "韩国学中央研究院 · 임과 함께",
+          "url": "https://encykorea.aks.ac.kr/Article/E0072210"
+        },
+        {
+          "label": "发行方试听",
+          "url": "https://music.apple.com/us/album/with-my-love/1598831767?i=1598831795&uo=4"
+        }
+      ]
+    },
+    {
+      "duration": 210.072,
+      "original": "Data/media13-41.mp3",
+      "embeddedSha256": "be65d7728d6385ebee2a629b2c6c7b2ce213282e5f28288f90ba87933bdbcbfb",
+      "primarySha256": "7edc19dc1f31f702a2b164852ef13f0b878934f4ff53ed580a8eebccc2220465",
+      "sdSha256": "259edd8f6d5899f321c81400808191e73e7e200938133701df85b6693d8f04bd",
+      "liteSha256": null,
+      "sourceTags": {
+        "title": "아침이슬"
+      },
+      "hd": 128,
+      "sd": 64,
+      "trackId": "t114",
+      "page": 12,
+      "objectId": "1436",
+      "objectLabel": "아침이슬",
+      "inPoint": 0.0,
+      "outPoint": 210.072,
+      "scoringYear": 1971,
+      "releaseYear": 1971,
+      "originalAudioStreamPreserved": true,
+      "checkedBy": {
+        "trackName": "아침이슬",
+        "artistName": "김민기",
+        "trackId": 1638331067,
+        "collectionName": "Past Life of Kim Mingi",
+        "trackViewUrl": "https://music.apple.com/us/album/%EC%95%84%EC%B9%A8%EC%9D%B4%EC%8A%AC/1638330849?i=1638331067&uo=4",
+        "spectral": [
+          [
+            2,
+            0.988,
+            46.96
+          ],
+          [
+            10,
+            0.991,
+            54.96
+          ],
+          [
+            20,
+            0.987,
+            64.96
+          ]
+        ]
+      },
+      "cover": "https://www.aladin.co.kr/shop/wproduct.aspx?itemid=368395515",
+      "sources": [
+        {
+          "label": "第 10 讲课件",
+          "deck": 10,
+          "slide": 12,
+          "media": "Data/media13-41.mp3"
+        },
+        {
+          "label": "韩国学中央研究院 · 아침 이슬",
+          "url": "https://encykorea.aks.ac.kr/Article/E0072209"
+        },
+        {
+          "label": "京畿文化财团 · 金敏基与《晨露》五十周年展览",
+          "url": "https://ggcf.kr/attachment/8922/download"
+        },
+        {
+          "label": "发行方试听",
+          "url": "https://music.apple.com/us/album/%EC%95%84%EC%B9%A8%EC%9D%B4%EC%8A%AC/1638330849?i=1638331067&uo=4"
+        }
+      ]
+    },
+    {
+      "duration": 169.008,
+      "original": "Data/media14-42.mp3",
+      "embeddedSha256": "f409b8a0ac12c56437660a18f0fc928cd21aa8c86486b703ea02cca8a8ef112a",
+      "primarySha256": "bbcd9450ae31d45c14f0248a657ea0d2502406639d1abc2dd3db9919380e60ca",
+      "sdSha256": "bc08b6daca65fd5a45f5dbb04d98abbf5339721b5dfc50b1ee2799d238eb6bca",
+      "liteSha256": null,
+      "sourceTags": {
+        "artist": "김완선",
+        "title": "그건 너"
+      },
+      "hd": 128,
+      "sd": 64,
+      "trackId": "t115",
+      "page": 12,
+      "objectId": "1438",
+      "objectLabel": "이장희 - 그건 너",
+      "inPoint": 0.0,
+      "outPoint": 169.008,
+      "scoringYear": 1973,
+      "releaseYear": 1973,
+      "originalAudioStreamPreserved": true,
+      "checkedBy": {
+        "trackId": 1724694725,
+        "trackName": "그건 너",
+        "artistName": "Lee Jang Hee",
+        "collectionName": "NEW 가요골든힛트 2",
+        "trackViewUrl": "https://music.apple.com/us/album/%EA%B7%B8%EA%B1%B4-%EB%84%88/1724694711?i=1724694725&uo=4",
+        "match": [
+          [
+            0.904,
+            46.76,
+            2
+          ],
+          [
+            0.993,
+            54.76,
+            10
+          ],
+          [
+            0.979,
+            65.76,
+            21
+          ]
+        ]
+      },
+      "cover": "https://music.bugs.co.kr/album/8020029",
+      "sources": [
+        {
+          "label": "第 10 讲课件",
+          "deck": 10,
+          "slide": 12,
+          "media": "Data/media14-42.mp3"
+        },
+        {
+          "label": "Bugs · 그건 너／촛불을 켜세요 再版",
+          "url": "https://music.bugs.co.kr/album/8020029"
+        },
+        {
+          "label": "韩国学中央研究院 · 大众歌谣",
+          "url": "https://encykorea.aks.ac.kr/Article/E0014802"
+        },
+        {
+          "label": "发行方试听",
+          "url": "https://music.apple.com/us/album/%EA%B7%B8%EA%B1%B4-%EB%84%88/1724694711?i=1724694725&uo=4"
+        }
+      ]
+    },
+    {
+      "duration": 197.352,
+      "original": "Data/media15-43.mp3",
+      "embeddedSha256": "0bcc533f000319f164d2713deaf3a40255ab911b9a7ead8eb0a1b6b374792b25",
+      "primarySha256": "b77b1b8e21ec0fd0529133786f1a3f6778607e8eea134c400817669e9da43a83",
+      "sdSha256": "47a36a43a94e2930a82660627d752238a4d9c2b187b325843aafd4665799b70f",
+      "liteSha256": null,
+      "sourceTags": {
+        "artist": "한대수",
+        "title": "물 좀 주소!"
+      },
+      "hd": 128,
+      "sd": 64,
+      "trackId": "t116",
+      "page": 12,
+      "objectId": "1440",
+      "objectLabel": "한대수   물 좀 주소",
+      "inPoint": 0.0,
+      "outPoint": 197.352,
+      "scoringYear": 1974,
+      "releaseYear": 1974,
+      "originalAudioStreamPreserved": true,
+      "checkedBy": "课件媒体对象、声轨标签和原专辑曲目一致；未锁定转录所用的具体版次。",
+      "cover": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=316318509",
+      "sources": [
+        {
+          "label": "第 10 讲课件",
+          "deck": 10,
+          "slide": 12,
+          "media": "Data/media15-43.mp3"
+        },
+        {
+          "label": "韩国文化院 · 1974 年的两首歌",
+          "url": "https://www.korean-culture.org/koreanet/view.do?seq=2493"
+        },
+        {
+          "label": "Bugs · 1970 年代韩国音乐资料",
+          "url": "https://music.bugs.co.kr/musicpost/NR7ULU5MUOOZQBNWOI1I"
+        }
+      ]
+    },
+    {
+      "duration": 271.8,
+      "original": "Data/media16-44.mp3",
+      "embeddedSha256": "4a8b7f1be444eb81b771a798b17009cbfb8c73ad69246f6f934ee0ef5bb1c8eb",
+      "primarySha256": "caacfe04812993b9bcc5b83ce1cb3a3378e3f354a2865001640629da51f81f41",
+      "sdSha256": "26440e5bad4b20fb04053bc5dab5d76862e91b104c225e5c9373429f26f7a6a9",
+      "liteSha256": "3497ff9f89541f3be859a2f468c8d4803d3521aefd12290ee814d08ed4324a9d",
+      "sourceTags": {
+        "artist": "신중현과 엽전들",
+        "title": "미인"
+      },
+      "hd": 160,
+      "sd": 64,
+      "trackId": "t117",
+      "page": 12,
+      "objectId": "1442",
+      "objectLabel": "신중현과 엽전들 - 미인 (1974 초판)",
+      "inPoint": 0.0,
+      "outPoint": 271.8,
+      "scoringYear": 1974,
+      "releaseYear": 1974,
+      "originalAudioStreamPreserved": true,
+      "checkedBy": "课件对象标题为 1974 初版。数字发行试听与本题音频有差异；曲目和出处已确认，具体转录版次仍待核实。",
+      "cover": "https://lpmuseum.com/article/%EA%B0%A4%EB%9F%AC%EB%A6%AC/8/1001/",
+      "sources": [
+        {
+          "label": "第 10 讲课件",
+          "deck": 10,
+          "slide": 12,
+          "media": "Data/media16-44.mp3"
+        },
+        {
+          "label": "1974 年唱片实物 · 신중현과 엽전들",
+          "url": "https://lpmuseum.com/article/%EA%B0%A4%EB%9F%AC%EB%A6%AC/8/1001/"
+        },
+        {
+          "label": "Bugs · 1970 年代中后期韩国音乐资料",
+          "url": "https://music.bugs.co.kr/musicpost/ZR7KST9S6LAOTC4SH9MB"
+        }
+      ]
+    },
+    {
+      "duration": 276.96,
+      "original": "Data/media17-45.mp3",
+      "embeddedSha256": "20a0658addb9796224f4d7601dbeef51c3e27ef8f58c11dd885ffc71b7e0cf31",
+      "primarySha256": "4dba479a3a8590e2f95bb8edd7583e2054098919e63777c131264148235d734f",
+      "sdSha256": "3cfc613098d55d05190ab2dfa2004b417cc89c94c8619527ba164dff724e0dc0",
+      "liteSha256": null,
+      "sourceTags": {
+        "artist": "자우림",
+        "title": "고래사냥"
+      },
+      "hd": 128,
+      "sd": 64,
+      "trackId": "t118",
+      "page": 12,
+      "objectId": "1445",
+      "objectLabel": "고래사냥 - 송창식   (1975) (가사)",
+      "inPoint": 0.0,
+      "outPoint": 276.96,
+      "scoringYear": 1975,
+      "releaseYear": 1975,
+      "originalAudioStreamPreserved": true,
+      "checkedBy": {
+        "trackId": 1640947712,
+        "trackName": "고래사냥",
+        "artistName": "Song Changsik",
+        "collectionName": "원음으로 다시 듣고 싶다 송창식 Golden Best",
+        "trackViewUrl": "https://music.apple.com/us/album/%EA%B3%A0%EB%9E%98%EC%82%AC%EB%83%A5/1640947705?i=1640947712&uo=4",
+        "match": [
+          [
+            0.145,
+            125.25,
+            2
+          ],
+          [
+            0.217,
+            55.04,
+            10
+          ],
+          [
+            0.155,
+            66.02,
+            21
+          ]
+        ],
+        "spectral": [
+          [
+            2,
+            0.906,
+            47.06
+          ],
+          [
+            10,
+            0.933,
+            55.04
+          ],
+          [
+            20,
+            0.908,
+            65.02
+          ]
+        ]
+      },
+      "cover": "https://music.bugs.co.kr/album/8014386",
+      "sources": [
+        {
+          "label": "第 10 讲课件",
+          "deck": 10,
+          "slide": 12,
+          "media": "Data/media17-45.mp3"
+        },
+        {
+          "label": "韩国映像资料院 · 《傻瓜们的行进》与主题歌",
+          "url": "https://www.kmdb.or.kr/download/url?fileName=magazine36.pdf&fileUrl=%2Fupload%2Fkmdbupload%2Fstory%2Fwebzine%2F1f34f3c5-16e7-4043-8e24-07b21f7603af.pdf#page=8"
+        },
+        {
+          "label": "Bugs · 바보들의 행진 原声带再版",
+          "url": "https://music.bugs.co.kr/album/8014386"
+        },
+        {
+          "label": "发行方试听",
+          "url": "https://music.apple.com/us/album/%EA%B3%A0%EB%9E%98%EC%82%AC%EB%83%A5/1640947705?i=1640947712&uo=4"
+        }
+      ]
+    },
+    {
+      "duration": 158.472,
+      "original": "Data/media18-49.mp3",
+      "embeddedSha256": "1016d486ad9e54bd809f63d4c054ad513d66f3ffc3fdc89e51e44268ec235d36",
+      "primarySha256": "55ac294e04c463321fcd416810e7b2fd3d3575d348fc1157a4aa6e9ca8f063f6",
+      "sdSha256": "d5e963409c8a5dbab82ad028ff8d720cc055ee406d10f4ee1b99ef83bda9abf5",
+      "liteSha256": null,
+      "sourceTags": {
+        "artist": "조용필",
+        "title": "돌아와요 부산항에"
+      },
+      "hd": 128,
+      "sd": 64,
+      "trackId": "t119",
+      "page": 13,
+      "objectId": "1509",
+      "objectLabel": "돌아와요 부산항에 - 조용필   (1976) (가사)   리메이크 버전 - 트로트락",
+      "inPoint": 0.0,
+      "outPoint": 158.472,
+      "scoringYear": 1976,
+      "releaseYear": 1976,
+      "originalAudioStreamPreserved": true,
+      "checkedBy": {
+        "trackId": 1451025188,
+        "trackName": "돌아와요 부산항에",
+        "artistName": "Cho Yong-pil",
+        "collectionName": "돌아와요 부산항에 / 정",
+        "trackViewUrl": "https://music.apple.com/us/album/%EB%8F%8C%EC%95%84%EC%99%80%EC%9A%94-%EB%B6%80%EC%82%B0%ED%95%AD%EC%97%90/1451025187?i=1451025188&uo=4",
+        "match": [
+          [
+            0.205,
+            45.64,
+            2
+          ],
+          [
+            0.293,
+            53.66,
+            10
+          ],
+          [
+            0.221,
+            64.68,
+            21
+          ]
+        ],
+        "spectral": [
+          [
+            2,
+            0.94,
+            45.64
+          ],
+          [
+            10,
+            0.933,
+            53.66
+          ],
+          [
+            20,
+            0.906,
+            63.68
+          ]
+        ]
+      },
+      "cover": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=267280253",
+      "sources": [
+        {
+          "label": "第 10 讲课件",
+          "deck": 10,
+          "slide": 13,
+          "media": "Data/media18-49.mp3"
+        },
+        {
+          "label": "韩国电视台 KTV · 1972 与 1976 年版",
+          "url": "https://m.ktv.go.kr/program/again/view?content_id=712366&program_id=PG2240033D&unit=333"
+        },
+        {
+          "label": "Seorabul 实体唱片 · 돌아와요 부산항에",
+          "url": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=267280253"
+        },
+        {
+          "label": "发行方试听",
+          "url": "https://music.apple.com/us/album/%EB%8F%8C%EC%95%84%EC%99%80%EC%9A%94-%EB%B6%80%EC%82%B0%ED%95%AD%EC%97%90/1451025187?i=1451025188&uo=4"
+        }
+      ]
+    },
+    {
+      "duration": 180.96,
+      "original": "Data/media19-50.mp3",
+      "embeddedSha256": "c1bca2133ef3fc8e18c2a1fa0832eca0790ba0c8db7978a33815166a19724a0d",
+      "primarySha256": "f1c389ca747c71f30c4b929434d83d7c0f1d13226d3bda15394b85f5127ca59c",
+      "sdSha256": "60145001a7097cc8813a9f60a05bf4440b1fd466ebddf90f061ed273c6491df5",
+      "liteSha256": null,
+      "sourceTags": {
+        "artist": "최헌",
+        "title": "오동잎"
+      },
+      "hd": 128,
+      "sd": 64,
+      "trackId": "t120",
+      "page": 13,
+      "objectId": "1524",
+      "objectLabel": "오동잎 - 최헌   1975 (가사)",
+      "inPoint": 0.0,
+      "outPoint": 180.96,
+      "scoringYear": 1976,
+      "releaseYear": 1975,
+      "originalAudioStreamPreserved": true,
+      "checkedBy": {
+        "trackId": 1620848828,
+        "trackName": "오동잎",
+        "artistName": "Choi Heon",
+        "collectionName": "골든 베스트 (NONE)",
+        "trackViewUrl": "https://music.apple.com/us/album/%EC%98%A4%EB%8F%99%EC%9E%8E/1620848645?i=1620848828&uo=4",
+        "match": [
+          [
+            0.567,
+            47.42,
+            2
+          ],
+          [
+            0.646,
+            55.42,
+            10
+          ],
+          [
+            0.754,
+            66.42,
+            21
+          ]
+        ],
+        "spectral": [
+          [
+            2,
+            0.968,
+            47.42
+          ],
+          [
+            10,
+            0.942,
+            55.42
+          ],
+          [
+            20,
+            0.933,
+            65.42
+          ]
+        ]
+      },
+      "cover": "https://lpmuseum.com/product/%EC%84%B8%EC%9B%94-%EC%98%A4%EB%8F%99%EC%9E%8E/15063/",
+      "sources": [
+        {
+          "label": "第 10 讲课件",
+          "deck": 10,
+          "slide": 13,
+          "media": "Data/media19-50.mp3"
+        },
+        {
+          "label": "唱片目录 · 세월／오동잎（1975）",
+          "url": "https://www.maniadb.com/album/127248"
+        },
+        {
+          "label": "唱片实物 · 세월／오동잎",
+          "url": "https://lpmuseum.com/product/%EC%84%B8%EC%9B%94-%EC%98%A4%EB%8F%99%EC%9E%8E/15063/"
+        },
+        {
+          "label": "作曲人安致行访谈 · 오동잎",
+          "url": "https://www.trotnews.co.kr/article/1250"
+        },
+        {
+          "label": "发行方试听",
+          "url": "https://music.apple.com/us/album/%EC%98%A4%EB%8F%99%EC%9E%8E/1620848645?i=1620848828&uo=4"
+        }
+      ]
+    }
+  ]
+}

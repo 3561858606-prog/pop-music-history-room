@@ -109,7 +109,7 @@ export const storyOf = t => STORIES?.[t.id] || null;
 // 音频两档：hd = 原档（码率高于 128k 的几首用压到 128k 的 audio-lite）；sd = 64k 流畅档（audio-sd）。
 // 按 net.js 测得的网速自动挑：网速要有码率的 3 倍才放 hd，否则放 sd，保证边下边播不卡。原 mp3 永远是最后的退路。
 const audioFile = (t, path) => courseMediaUrl(t.deck, path) || site(path);
-const hdSrc = t => LITE.has(t.id) ? site('audio-lite/' + t.id + '.mp3') : audioFile(t, t.src);
+const hdSrc = t => LITE.has(t.id) ? audioFile(t, 'audio-lite/' + t.id + '.mp3') : audioFile(t, t.src);
 const hdKbps = t => LITE.has(t.id) ? 128 : AUDIO[t.id]?.hd || 128;
 const hasSd = t => !!AUDIO[t.id] && AUDIO[t.id].sd < hdKbps(t) * .8;
 export const audioTier = t => hasSd(t) ? net.pick([['hd', hdKbps(t)], ['sd', AUDIO[t.id].sd]], 3) : 'hd';

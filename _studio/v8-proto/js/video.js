@@ -28,7 +28,8 @@ export const VIDEOS = {
   t73: {file: 'L07_S012.mp4', deck: 7, slide: 12, duration: 178.31, kind: '电视现场演出'},
   // 第 9 讲已重封装，各档 MP4 文件头均小于 160 KB。
   t100: {file: 'L09_S09.mp4', deck: 9, slide: 9, duration: 213.04, kind: '电影画面剪辑', indexBytes: 160_000},
-  t101: {file: 'L09_S10.mp4', deck: 9, slide: 10, duration: 234.08, kind: '歌曲视频', indexBytes: 160_000}
+  t101: {file: 'L09_S10.mp4', deck: 9, slide: 10, duration: 234.08, kind: '歌曲视频', indexBytes: 160_000},
+  t109: {file: 'L10_S10.mp4', deck: 10, slide: 10, duration: 359.31, kind: '歌曲视频', indexBytes: 300_000}
 };
 export const videoOf = id => VIDEOS[id] || null;
 export const hasVideo = id => id in VIDEOS;
@@ -166,7 +167,7 @@ export function mountVideo(fig, {at = 0, onPlay} = {}) {
     el.addEventListener('pause', () => { if (fig.dataset.state === 'playing') fig.dataset.state = 'paused'; });
     // 边播边量网速。自动画质下：播放中累计卡顿超过 2 秒、一次卡住 2.5 秒，或点了播放 6 秒还没开始，就降一档，从同一秒接着放。
     net.watch(el, () => kbpsOf(v, fig.dataset.q), () => el.isConnected);
-    const recoveringSeek = v.deck === 9 ? watchStalledSeek(el) : () => false;
+    const recoveringSeek = v.indexBytes ? watchStalledSeek(el) : () => false;
     let started = false, startAt = 0, loadAt = 0, indexMs = 0, since = 0, stalled = 0, timer = 0;
     const downgrade = (startup = false) => {
       clearTimeout(timer); since = 0; stalled = 0;

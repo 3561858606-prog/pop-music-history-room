@@ -66,18 +66,23 @@ await test(`${M.tracks.length} 首都有配图和出处，轻量图与原图均�
  }
  const leaflet=M.coverOf(M.byId.get('t21'));assert(leaflet.kind==='leaflet'&&M.coverLabel(leaflet).includes('非本曲封套'),'同盘A面附页被标成本曲封面');
 });
-await test('1970 年代带容纳第 9 讲，同年两张封套可切换',async()=>{
+await test('1970 年四张封套可切换，1980 年代带可定位到 The Message',async()=>{
  const t80=M.ringOf.get('t80'),band=M.bands[t80.band];
  const y1970=M.yearTracks(1970).map(t=>t.id);
- assert(band.decade===1970&&band.ids.length===12,'1970 带应有 12 首');
- assert(y1970.length===2&&y1970.includes('t80')&&y1970.includes('t98'),'1970 年分组不正确');
- assert(M.bands.at(-1)===band,'1970 带应是最内一圈');
+ assert(band.decade===1970&&band.ids.length===30,'1970 带应有 30 首');
+ assert(y1970.length===4&&['t80','t98','t102','t110'].every(id=>y1970.includes(id)),'1970 年分组不正确');
+ const newest=M.bands.at(-1);
+ assert(newest.decade===1980&&newest.ids.join()==='t109'&&M.ringOf.get('t109').digit===2,'1982 年应位于 1980 带 2 号辐');
  api.focusSong('t80');await until(()=>document.querySelectorAll('[data-cover]').length===y1970.length);
  assert(document.querySelector('[data-cover=t80]').getAttribute('aria-pressed')==='true','t80 未选中');
  assert(document.querySelector('.p-band b').textContent.trim()==='1970s','面板年代标题不对');
  assert(document.querySelector('.song-spoke').textContent.includes('0'),'t80 应在 0 号辐');
  document.querySelector('[data-cover=t98]').click();
  assert(document.querySelector('[data-cover=t98]').getAttribute('aria-pressed')==='true','第 9 讲 t98 未选中');
+ document.querySelector('[data-cover=t110]').click();
+ assert(document.querySelector('[data-cover=t110]').getAttribute('aria-pressed')==='true','第 10 讲 t110 未选中');
+ api.focusSong('t109');
+ assert(document.querySelector('.p-band b').textContent.trim()==='1980s','第 10 讲 t109 未定位到 1980 年代带');
 });
 await test('t89 显示韩明淑的唱片封套，仍可选中',async()=>{
  api.focusSong('t89');await until(()=>document.querySelector('[data-cover=t89]'));

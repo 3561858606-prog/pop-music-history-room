@@ -1,6 +1,6 @@
 import * as M from '../js/model.js';
 import {gradeWritten} from '../js/names.js';
-import {nameHTML, optionAliasesHTML, storyHTML} from '../js/reading.js';
+import {nameHTML, optionAliasesHTML, storyHTML, courseNoteHTML} from '../js/reading.js';
 import {createTrain} from '../js/train.js';
 await M.loadStories();   // 长读改成后台载入了，测试前先载入
 const out=document.querySelector('#results'),fixture=document.querySelector('#fixture'),results=[];
@@ -22,6 +22,20 @@ await test('音乐家别名不会混进歌名，通行题名可用且不接受�
  const korean=M.byId.get('t18'),base={song:'황성옛터',year:'1932',artist:korean.artist,style:M.styleOf(korean).label};
  assert(gradeWritten(korean,base,M.catalog.styles,M.tracks).score===4,'通行题名不接受');
  assert(!gradeWritten(korean,{...base,song:'황성옛터xyz'},M.catalog.styles,M.tracks).fields[0].isCorrect,'错误地模糊判对');
+});
+await test('第 10 讲评分年、录音发行年和当时故事独立',()=>{
+ const a10=M.tracks.filter(t=>t.deck===10);
+ assert(a10.length===19&&a10.filter(t=>t.sourceType==='video').map(t=>t.id).join()==='t109','第 10 讲题目范围不对');
+ for(const [id,score,release] of [['t105',1973,1971],['t120',1976,1975]]){
+  const t=M.byId.get(id),answers={song:t.song,year:String(score),artist:t.artist,style:M.styleOf(t).label};
+  assert(t.releaseYear===release&&courseNoteHTML(t).startsWith('<details class="course-note" open>'),'年份差异未展示 '+id);
+  const grade=values=>gradeWritten(t,values,M.catalog.styles,M.tracks);
+  assert(grade(answers).score===4&&!grade({...answers,year:String(release)}).fields[1].isCorrect,'发行年不能覆盖评分年 '+id);
+ }
+ for(const t of a10){
+  const story=M.storyOf(t);
+  assert(story?.lead&&story.sections?.length>=3&&story.sections.every(p=>p.text.length>=90)&&story.sources?.length>=2,'缺少长读或出处 '+t.id);
+ }
 });
 await test('选择题别写属于各自选项，不读取当前答案；显示文字正确转义',()=>{
  const t=M.byId.get('t58'),html=optionAliasesHTML('song',{value:t.song,label:t.song});

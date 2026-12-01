@@ -8,7 +8,8 @@
 // 新的小设计加到 DESIGNS 里，since 写这次更新的 v，更新说明里会标「新」。
 export const RELEASES = [
   {v: '2026-12-01c', title: {zh: '第 10 讲 · 1970 年代大众音乐（二）', ko: '10강 · 1970년대 대중음악 (2)', en: 'Lecture 10 · Popular Music of the 1970s (2)'}, items: [
-    {t: 'new', text: {zh: '第 10 讲加入 19 道听辨题，附逐曲故事和《The Message》课件视频。全站共 10 讲、119 首，年份延伸至 1982。', ko: '10강에 청음 문제 19개, 곡별 이야기와 「The Message」 강의 영상을 추가했습니다. 전체 10강 119곡이며, 범위는 1982년까지입니다.', en: 'Lecture 10 adds 19 listening questions, song histories and the course video for “The Message.” The room now holds 119 tracks across 10 lectures, through 1982.'}}
+    {t: 'new', text: {zh: '第 10 讲加入 19 道听辨题，附逐曲故事和《The Message》课件视频。全站共 10 讲、119 首，年份延伸至 1982。', ko: '10강에 청음 문제 19개, 곡별 이야기와 「The Message」 강의 영상을 추가했습니다. 전체 10강 119곡이며, 범위는 1982년까지입니다.', en: 'Lecture 10 adds 19 listening questions, song histories and the course video for “The Message.” The room now holds 119 tracks across 10 lectures, through 1982.'}},
+    {t: 'fix', text: {zh: '手机横屏时，页面两侧的文字和按钮不再被灵动岛或刘海挡住，提示文字也不会突然变大。', ko: '휴대폰을 가로로 돌려도 화면 양쪽의 글자와 버튼이 다이내믹 아일랜드나 노치에 가려지지 않고, 안내 문구가 갑자기 커지지도 않습니다.', en: 'On phones in landscape, text and buttons along the sides are no longer hidden behind the Dynamic Island or notch, and hint text no longer jumps to a larger size.'}}
   ]},
   {v: '2026-12-01b', title: {zh: '横屏手写纸卷', ko: '가로 화면의 손글씨 답안지', en: 'Handwriting in landscape'}, items: [
     {t: 'fix', text: {zh: '手机横屏时，「下一步」随纸卷一起滚动，最下面一行可以正常书写。', ko: '휴대폰을 가로로 돌리면 「다음」 버튼이 답안지와 함께 스크롤되어 맨 아래 줄에도 쓸 수 있습니다.', en: 'On phones in landscape, Next scrolls with the writing area so you can write on the bottom line.'}}

@@ -1204,3 +1204,25 @@ body:not([data-room=disc]) .top{background:var(--bg);box-shadow:0 1px 0 var(--fa
   .hw-cover{max-width:84px;max-height:84px;margin-top:10px}
   .hw-cover[data-shape=round]{width:80px;height:80px}
 }
+
+/* ---------- 横屏手机的安全区 ----------
+   viewport-fit=cover 让页面铺到灵动岛和圆角下面；横屏时它们在左右两侧，贴边的文字和按钮要让出来。
+   竖屏和电脑上左右 inset 为 0，max() 取回原来的边距，不受影响。另外不让 iOS 横屏时自动放大文字。 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:root{--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
+@media (min-width:861px){
+  .top{padding-left:max(28px,var(--sal));padding-right:max(28px,var(--sar))}
+  .bgm-chip,.stage-hint,.legend,.np{left:max(28px,var(--sal))}
+  .spread-head{left:max(36px,var(--sal))}
+  .panel{padding-right:max(36px,var(--sar))}
+  .room-catalog,.room-train,.room-result{padding-left:max(40px,var(--sal));padding-right:max(40px,var(--sar))}
+}
+@media (max-width:860px){
+  .top{padding-left:max(16px,var(--sal));padding-right:max(16px,var(--sar))}
+  .bgm-chip{left:max(16px,var(--sal))}
+  .spread-head{left:max(20px,var(--sal));right:max(20px,var(--sar))}
+  .legend,.panel{padding-left:max(16px,var(--sal));padding-right:max(16px,var(--sar))}
+  .np{padding-left:max(12px,var(--sal));padding-right:max(12px,var(--sar))}
+  .room-catalog{padding-left:max(16px,var(--sal));padding-right:max(16px,var(--sar))}
+  .room-train,.room-result{padding-left:max(14px,var(--sal));padding-right:max(14px,var(--sar))}
+}

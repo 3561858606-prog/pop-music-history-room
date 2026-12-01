@@ -22,6 +22,11 @@ export function createTrain(root, ctx) {
   const queue = new RandomQueue();
   let round = null, wave = null, waveView = null, raf = 0, operating = false, saveError = null;
   let tail = Promise.resolve(), retryAction = null, saving = 0, savedAt = '';
+  let unmountPaper = null;
+  const isHandwriting = () => round?.questionType === 'handwritten';
+  const questionNumber = () => isHandwriting()
+    ? round.checked + 1
+    : round.done.length + (round.phase === 'answer' ? 1 : 0);
   const complete = a => FIELDS.every(f => typeof a[f.key] === 'string' && a[f.key].trim());
   const snapshot = () => ({version: 2, id: round.id, revision: round.revision, state: 'active',
     scope: round.scope, size: round.size, questionType: round.questionType, startedAt: round.startedAt,
@@ -53,7 +58,7 @@ export function createTrain(root, ctx) {
     return saved;
   }
   function saveDraft() {
-    if (!round || operating) return;
+    if (!round || operating || isHandwriting()) return;
     const data = snapshot();
     enqueue(() => persist(data)).catch(error => { if (!saveError || retryAction === saveDraft) { saveError = error; retryAction = saveDraft; } saveUI(); });
   }
@@ -76,11 +81,13 @@ export function createTrain(root, ctx) {
       queue.remaining = [...pool].reverse();
       queue.cycle = 1;
     }
-    round = {id: M.uid('round'), revision: 0, startedAt: new Date().toISOString(), questionType: type === 'written' ? 'written' : 'choice',
+    round = {id: M.uid('round'), revision: 0, startedAt: new Date().toISOString(), questionType: M.questionTypeOf(type),
       scope: [...scope], pool, size: review ? pool.length : M.sizeFor(pool.length), review,
-      done: [], question: null, answers: {}, drafts: {}, phase: 'answer', col: 0, cuts: new Map()};
+      done: [], checked: 0, question: null, answers: {}, drafts: {}, phase: 'answer', col: 0, cuts: new Map()};
     saveError = null; savedAt = ''; setQuestion(); render();
-    await enqueue(() => persist(snapshot())).catch(error => { saveError = error; retryAction = saveDraft; saveUI(); });
+    if (!isHandwriting()) {
+      await enqueue(() => persist(snapshot())).catch(error => { saveError = error; retryAction = saveDraft; saveUI(); });
+    }
     return true;
   }
   // 预取：答题时在后台先取下一首的波形和歌曲开头（还有这一首的封面），点「下一首」时不用再从头等网络。
@@ -89,8 +96,7 @@ export function createTrain(root, ctx) {
   let warmTimer = 0, warmedId = null;
   function upcoming() {
     if (!round) return null;
-    const n = round.phase === 'answer' ? round.done.length + 1 : round.done.length;
-    if (n >= round.size) return null;
+    if (questionNumber() >= round.size) return null;
     const ids = new Set(round.pool.map(t => t.id));
     return queue.remaining.filter(t => ids.has(t.id)).at(-1) || null;
   }
@@ -105,7 +111,7 @@ export function createTrain(root, ctx) {
       if (!round || navigator.connection?.saveData) return;
       const t = upcoming(); if (!t || t.id === warmedId) return;
       if (!loadedFully()) { warmTimer = setTimeout(tick, 1500); return; }
-      const cover = M.coverOf(round.question.track); if (cover?.url) new Image().src = cover.url;
+      const cover = !isHandwriting() && M.coverOf(round.question.track); if (cover?.url) new Image().src = cover.url;
       warmedId = t.id;
       fetch(new URL('../assets/waveforms/' + encodeURIComponent(t.id) + '.json', import.meta.url)).catch(() => {});
       const src = new URL(M.audioSrc(t), location.href);
@@ -121,19 +127,34 @@ export function createTrain(root, ctx) {
   });
   function setQuestion() {
     const track = queue.next(round.pool);
-    round.question = round.questionType === 'written' ? {track, options: {}} : buildQuestion(track, round.pool, M.catalog.tracks, M.catalog.styles);
+    round.question = round.questionType === 'choice'
+      ? buildQuestion(track, round.pool, M.catalog.tracks, M.catalog.styles)
+      : {track, options: {}};
     round.question.eventId = M.uid('answer');
     round.answers = {}; round.drafts = {}; round.phase = 'answer'; round.col = 0;
     coolNext(); playback.load(track); playback.play();
     warmNext();
   }
   async function next() {
-    if (!round || operating || round.phase !== 'feedback') return;
+    if (!round || operating) return;
+    if (isHandwriting()) {
+      if (round.phase === 'answer') {
+        revealHandwritingAnswer();
+        return;
+      }
+      if (questionNumber() >= round.size) return finish();
+      const focusNext = document.activeElement === root.querySelector('[data-act=next]');
+      round.checked++;
+      setQuestion(); render();
+      if (focusNext) root.querySelector('[data-act=next]')?.focus({preventScroll: true});
+      return;
+    }
+    if (round.phase !== 'feedback') return;
     if (round.done.length >= round.size) return finish();
     setQuestion(); render(); saveDraft();
   }
   async function submit() {
-    if (!round || operating || round.phase !== 'answer' || !complete(round.answers)) return;
+    if (!round || operating || isHandwriting() || round.phase !== 'answer' || !complete(round.answers)) return;
     operating = true; saveUI();
     await tail;
     const q = round.question;
@@ -154,6 +175,14 @@ export function createTrain(root, ctx) {
   }
   async function finish() {
     if (!round || operating) return;
+    if (isHandwriting()) {
+      unmountHandwriting();
+      round = null;
+      waveView?.destroy(); waveView = null;
+      cancelAnimationFrame(raf); raf = 0;
+      playback.stop(); coolNext(); root.replaceChildren(); delete root.dataset.phase;
+      return ctx.exit();
+    }
     operating = true; saveUI(); await tail;
     const data = snapshot(); data.state = 'finished'; data.time = new Date().toISOString();
     data.reason = round.done.length >= round.size ? 'completed' : 'early';
@@ -180,7 +209,7 @@ export function createTrain(root, ctx) {
   }
   function restore(saved) {
     const t = M.byId.get(saved.trackId);
-    if (!t || !Array.isArray(saved.queueIds) || !Array.isArray(saved.scope)) return false;
+    if (!t || saved.questionType === 'handwritten' || !Array.isArray(saved.queueIds) || !Array.isArray(saved.scope)) return false;
     let pool = filterTracks(M.catalog.tracks, saved.scope);
     if (saved.review) {
       if (!Array.isArray(saved.review.trackIds)) return false;
@@ -230,25 +259,56 @@ export function createTrain(root, ctx) {
 
   /* ---------- 画面 ---------- */
   function head() {
-    const n = round.done.length + (round.phase === 'answer' ? 1 : 0);
+    const handwriting = isHandwriting(), n = questionNumber();
+    const type = handwriting ? '手写作答' : round.questionType === 'written' ? '填空' : '选择';
     return `<header class="tr-top">
         <button class="tr-back" data-act="back">← ${tr('盘面')}</button>
-        <div class="tr-count"><span class="tr-type">${round.review ? `<em class="tr-review">${tr('错题重练')}</em>` : ''}<span class="tr-qt">${tr(round.questionType === 'written' ? '填空' : '选择')}</span></span>${tr('第 <b>{n}</b> / {m} 首', {n, m: round.size})}${round.size > 20 ? `<span class="tr-bar" aria-hidden="true"><i style="--v:${round.done.length / round.size}"></i></span>` : ''}<span class="tr-dots" aria-hidden="true" ${round.size > 20 ? 'hidden' : ''}>${Array.from({length: round.size > 20 ? 0 : round.size}, (_, i) => `<i data-s="${i < round.done.length ? (round.done[i].result.score === 4 ? 'ok' : 'miss') : i === n - 1 ? 'now' : ''}"></i>`).join('')}</span></div>
-        <div class="tr-right"><button class="tr-cards" data-act="cards" aria-expanded="${ys.open}" aria-controls="yearSheet" aria-keyshortcuts="Y Alt+Y">${tr('年份卡片')}<kbd>Y</kbd></button><button class="tr-end" data-act="end">${tr('结束本轮')}</button></div>
+        <div class="tr-count"><span class="tr-type">${round.review ? `<em class="tr-review">${tr('错题重练')}</em>` : ''}<span class="tr-qt">${tr(type)}</span></span>${tr('第 <b>{n}</b> / {m} 首', {n, m: round.size})}${handwriting ? '' : progressHTML(n)}</div>
+        <div class="tr-right">${handwriting ? '' : `<button class="tr-cards" data-act="cards" aria-expanded="${ys.open}" aria-controls="yearSheet" aria-keyshortcuts="Y Alt+Y">${tr('年份卡片')}<kbd>Y</kbd></button>`}<button class="tr-end" data-act="end">${tr('结束本轮')}</button></div>
       </header>
       <div class="groove">
         <button class="g-play" data-act="play" data-on="0" aria-label="${tr('播放')}"></button>
         <canvas class="g-wave" role="slider" tabindex="0" aria-label="${tr('音频波形与播放位置')}" aria-valuemin="0" aria-orientation="horizontal" aria-describedby="waveHint"></canvas>
         <span class="g-time">0:00</span>
       </div><p class="wave-hint" id="waveHint">${tr('点击或拖动波形调进度')}<span class="wave-status" role="status"></span><button data-act="retry-wave" hidden>${tr('重新加载波形')}</button></p><p class="audio-state" role="status"></p>
-      <div class="save-state" role="status"><span></span><button data-act="retry-save" hidden>${tr('重试保存')}</button></div>`;
+      ${handwriting ? '' : `<div class="save-state" role="status"><span></span><button data-act="retry-save" hidden>${tr('重试保存')}</button></div>`}`;
+  }
+  function progressHTML(n) {
+    if (round.size > 20) return `<span class="tr-bar" aria-hidden="true"><i style="--v:${round.done.length / round.size}"></i></span><span class="tr-dots" aria-hidden="true" hidden></span>`;
+    return `<span class="tr-dots" aria-hidden="true">${Array.from({length: round.size}, (_, i) =>
+      `<i data-s="${i < round.done.length ? (round.done[i].result.score === 4 ? 'ok' : 'miss') : i === n - 1 ? 'now' : ''}"></i>`).join('')}</span>`;
+  }
+  function handwritingHTML() {
+    return `<section data-handwriting>
+      <div data-handwriting-paper></div>
+      <div data-handwriting-answer hidden></div>
+      <footer class="tr-foot"><button type="button" class="next" data-act="next" aria-keyshortcuts="Enter">${tr('下一步')}</button></footer>
+    </section>`;
+  }
+  function unmountHandwriting() {
+    unmountPaper?.();
+    unmountPaper = null;
+  }
+  function revealHandwritingAnswer() {
+    const answer = root.querySelector('[data-handwriting-answer]'), track = round.question.track;
+    round.phase = 'check';
+    root.dataset.phase = 'check';
+    answer.innerHTML = `<dl>${FIELDS.map(({key}) => `<div data-answer-field="${key}"><dt>${M.FIELD_NAMES[key]}</dt><dd>${
+      key === 'year' ? esc(track.year) : nameHTML(track, key, key === 'song' ? M.titleOf(track) : undefined)
+    }</dd></div>`).join('')}</dl>
+      <p>${join(M.lectureIds(track).map(id => tr('第 {l} 讲', {l: id})))}</p>
+      ${courseNoteHTML(track)}`;
+    answer.dataset.track = track.id;
+    answer.hidden = false;
   }
   function render() {
     if (!round) return;
     peeks.hide();
+    unmountHandwriting();
     cancelAnimationFrame(raf); raf = 0;
     root.dataset.phase = round.phase; recall = null; delete root.dataset.kb;
-    root.innerHTML = `<div class="tr">${head()}${round.phase === 'answer' ? answerHTML() : feedbackHTML()}</div>`;
+    const content = isHandwriting() ? handwritingHTML() : round.phase === 'answer' ? answerHTML() : feedbackHTML();
+    root.innerHTML = `<div class="tr">${head()}${content}</div>`;
     keepVideo();
     peeks.sync();
     wave = root.querySelector('.g-wave');
@@ -263,7 +323,9 @@ export function createTrain(root, ctx) {
       }
     });
     drawWave(); kick();
-    if (round.phase === 'answer') focusCol(round.col);
+    if (isHandwriting()) {
+      unmountPaper = ctx.mountHandwriting?.(root.querySelector('[data-handwriting-paper]'));
+    } else if (round.phase === 'answer') focusCol(round.col);
     else afterFeedback();
     if (ys.open) renderSheet();
     saveUI();
@@ -631,7 +693,7 @@ export function createTrain(root, ctx) {
   function toggleSheet() { ys.open ? hideSheet() : showSheet(); }
   // 先处理卡片的按键，避免输入框或按钮的 Enter 抢先提交、订正或开关卡片。
   document.addEventListener('keydown', e => {
-    if (!round || root.hidden || e.defaultPrevented || e.isComposing || e.keyCode === 229) return;
+    if (!round || isHandwriting() || root.hidden || e.defaultPrevented || e.isComposing || e.keyCode === 229) return;
     const target = e.target, inSheet = ys.open && ys.el.contains(target);
     if (!inSheet && !root.contains(target) && target !== document.body && target !== document.documentElement) return;
     if (e.key === 'Enter' && (target.closest?.('.tr-cards,.ys-close') || (ys.open && !inSheet))) {
@@ -674,7 +736,7 @@ export function createTrain(root, ctx) {
     else if (act === 'retry-wave') waveView?.retry();
     else if (act === 'play') toggle();
     else if (act === 'submit') submit();
-    else if (act === 'next') next();
+    else if (act === 'next') { if (!isHandwriting() || e.detail <= 1) next(); }
     else if (act === 'back') ctx.exit();
     else if (act === 'end') finish();
     else if (act === 'cards') toggleSheet();
@@ -719,7 +781,18 @@ export function createTrain(root, ctx) {
     else if (e.key === 'Enter') { e.preventDefault(); if (complete(round.answers)) submit(); else focusCol((ci + 1) % 4); }
   });
   document.addEventListener('keydown', e => {
-    if (!round || root.hidden || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.isComposing || e.keyCode === 229) return;
+    if (!round || root.hidden || e.defaultPrevented) return;
+    if (isHandwriting() && e.key === 'Enter') {
+      const target = e.target;
+      if (!root.contains(target) && target !== document.body && target !== document.documentElement) return;
+      const control = target.closest?.('button,a,input,textarea,select,summary,[contenteditable],video');
+      if (control && !control.matches('[data-act=next]')) return;
+      // Prevent the button's native Enter click, including repeats, so the keydown is the only action.
+      e.preventDefault();
+      if (!e.repeat && !e.shiftKey && !e.altKey && !e.ctrlKey && !e.metaKey && !e.isComposing && e.keyCode !== 229) next();
+      return;
+    }
+    if (e.altKey || e.ctrlKey || e.metaKey || e.isComposing || e.keyCode === 229) return;
     if (e.key === 'Enter' && e.shiftKey) {
       if (!ys.open && (root.contains(e.target) || e.target === document.body || e.target === document.documentElement)) {
         e.preventDefault();
@@ -733,6 +806,7 @@ export function createTrain(root, ctx) {
     const digit = /^(?:Digit|Numpad)([0-4])$/.exec(e.code || '')?.[1];
     const k = digit ?? e.key;
     if (k === ' ') { if (!e.target.closest('.tr-back,.tr-end,.tr-cards,.submit,.next,.g-play')) { toggle(); e.preventDefault(); } return; }
+    if (isHandwriting()) return;
     if (round.phase === 'feedback') {
       if (k === 'Escape' && recall) { leaveRecall(); e.preventDefault(); }
       else if (k === 'Enter' && !e.target.closest('button')) {
@@ -767,9 +841,9 @@ export function createTrain(root, ctx) {
   addEventListener('pagehide', () => { if (round && !operating) saveDraft(); });
   addEventListener('beforeunload', e => { if (round && (saveError || saving || operating)) { e.preventDefault(); e.returnValue = ''; } });
   return {
-    start, startReview, restore, active: () => !!round, id: () => round?.id,
-    info: () => round ? {n: round.done.length + 1, size: round.size} : null,
-    resume() { render(); warmNext(); },
+    start, startReview, restore, active: () => !!round, id: () => isHandwriting() ? null : round?.id,
+    info: () => round ? {n: isHandwriting() ? questionNumber() : round.done.length + 1, size: round.size} : null,
+    resume() { if (!isHandwriting()) render(); warmNext(); },
     pause() { peeks.hide(); hideSheet(false); playback.pause({release: true}); stopVideo(); coolNext(); if (round && !operating) saveDraft(); },
     async discard() {
       if (operating) throw Error(tr('正在保存，请稍后再切换轮次。'));
@@ -779,10 +853,11 @@ export function createTrain(root, ctx) {
         if (saveError) throw Error(tr('当前内容尚未保存，请先重试保存后再切换轮次。'));
         let latest = round ? M.roundById(round.id) : null;
         // 一首都没答就换掉的轮次：直接收起来（记为结束、不进历史），不留下「未完成」
-        if (round && !round.done.length && latest?.state === 'active') {
+        if (round && !isHandwriting() && !round.done.length && latest?.state === 'active') {
           const data = snapshot(); data.state = 'finished'; data.reason = 'empty'; data.time = new Date().toISOString();
           try { latest = await persist(data); } catch {}
         }
+        if (isHandwriting()) { unmountHandwriting(); root.replaceChildren(); delete root.dataset.phase; }
         hideSheet(false); round = null; waveView?.destroy(); waveView = null; playback.stop(); stopVideo(); liveVideo = null; coolNext();
         return latest;
       } finally { operating = false; saveUI(); }

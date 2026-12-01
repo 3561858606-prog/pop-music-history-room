@@ -147,7 +147,8 @@ export const prefs = Object.assign({demo: 'real', scope: lectureIdsNow.slice(), 
   savedPrefs && typeof savedPrefs === 'object' && !Array.isArray(savedPrefs) ? savedPrefs : {});
 prefs.demo = 'real'; // 正常使用始终展示真实记录，旧示意偏好不再生效。
 if (![10, 20, 'all', 'custom'].includes(prefs.size)) prefs.size = 10;
-prefs.questionType = prefs.questionType === 'written' ? 'written' : 'choice';
+export const questionTypeOf = type => ['choice', 'written', 'handwritten'].includes(type) ? type : 'choice';
+prefs.questionType = questionTypeOf(prefs.questionType);
 prefs.custom = Math.max(1, Math.min(tracks.length, Math.round(+prefs.custom) || 15));
 export const sizeFor = n => prefs.size === 'all' ? n : Math.max(1, Math.min(n, prefs.size === 'custom' ? prefs.custom : prefs.size));
 prefs.scope = restoreDeckSelection(prefs.scope, lectureIdsNow, savedPrefs?.catalogDeckIds ?? [1, 2, 3, 4, 5, 6, 7]);

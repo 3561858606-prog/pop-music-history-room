@@ -192,5 +192,57 @@ await test('结果页动作可接前端按钮，全对报告无法发起',async(
  }
  assert(called===1,'结果页动作没接通或允许了空重练');
 });
+await test('手写下一步原地揭晓，第二次才清纸切题，输入方式可混用',async()=>{
+ let mounted=0, unmounted=0, exited=0;
+ ctx.exit=()=>{exited++;};
+ ctx.mountHandwriting=paper=>{
+  mounted++;
+  const canvas=document.createElement('canvas');
+  canvas.tabIndex=0;
+  paper.append(canvas);
+  return ()=>{unmounted++;};
+ };
+ const paper=()=>fixture.querySelector('[data-handwriting-paper] canvas');
+ const reveal=()=>fixture.querySelector('[data-handwriting-answer]');
+ const button=()=>fixture.querySelector('[data-act=next]');
+ const click=(detail=1)=>button().dispatchEvent(new MouseEvent('click',{bubbles:true,detail}));
+ const pixel=canvas=>canvas.getContext('2d').getImageData(0,0,1,1).data[3];
+ const records=async()=>JSON.stringify(await Promise.all(['rounds','events'].map(name=>M.store.readAll(name))));
+ const before=await records();
+ const gradedReport=completed;
+ M.prefs.custom=2;
+ await train.start([1],'handwritten');
+ assert(train.id()===null&&train.info().n===1&&train.info().size===2,'手写轮次的编号或首数有误');
+ assert(fixture.dataset.phase==='answer'&&reveal().hidden&&!reveal().innerHTML&&!reveal().dataset.track,'作答阶段泄露答案');
+ const firstPaper=paper(), firstWave=fixture.querySelector('.g-wave');
+ firstPaper.getContext('2d').fillRect(0,0,1,1);
+ click();
+ const firstTrack=M.byId.get(reveal().dataset.track);
+ assert(fixture.dataset.phase==='check'&&!reveal().hidden&&train.info().n===1,'按钮首次操作未原地核对');
+ assert(firstTrack&&M.lectureIds(firstTrack).includes(1),'核对曲目超出范围');
+ assert(['song','year','artist','style'].every(key=>{
+  const value=key==='style'?M.styleOf(firstTrack).label:String(firstTrack[key]);
+  return reveal().querySelector(`[data-answer-field="${key}"] dd`).textContent.includes(value);
+ }),'核对字段与曲目数据不一致');
+ click(2);
+ enter(button(),{repeat:true});
+ train.resume();
+ assert(mounted===1&&paper()===firstPaper&&pixel(paper())===255&&fixture.querySelector('.g-wave')===firstWave,'重复事件或恢复触发了换题、重建纸卷或播放器');
+ assert(!enter(button()),'下一步按钮上的 Enter 没有阻止默认点击');
+ assert(fixture.dataset.phase==='answer'&&train.info().n===2&&mounted===2&&unmounted===1,'第二次操作没有恰好换一题');
+ assert(paper()!==firstPaper&&pixel(paper())===0&&reveal().hidden&&!reveal().innerHTML,'切题后纸卷或答案未清空');
+ const secondPaper=paper();
+ secondPaper.getContext('2d').fillRect(0,0,1,1);
+ enter(secondPaper,{isComposing:true});
+ enter(button(),{shiftKey:true});
+ assert(fixture.dataset.phase==='answer','组合键或输入法组字触发了推进');
+ enter(secondPaper);
+ assert(fixture.dataset.phase==='check'&&train.info().n===2&&reveal().dataset.track!==firstTrack.id,'Enter 首次操作或不重复抽题有误');
+ assert(paper()===secondPaper&&pixel(paper())===255,'Enter 揭晓丢了笔迹');
+ click();
+ assert(exited===1&&!train.active()&&unmounted===2&&!paper()&&completed===gradedReport,'末题未结束，或生成了评分结果');
+ await train.flush();
+ assert(await records()===before,'手写练习改动了既有记录或成绩');
+});
 await train.discard();const dbName=M.store.name;M.store.close();indexedDB.deleteDatabase(dbName);
 fixture.replaceChildren();out.textContent+='\n'+(results.every(r=>r.startsWith('PASS'))?'ALL PASS':'FAILED');document.title=results.every(r=>r.startsWith('PASS'))?'PASS · v8 流程回归':'FAIL · v8 流程回归';

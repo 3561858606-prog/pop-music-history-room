@@ -1,6 +1,7 @@
 // 原型的外壳：四个房间、两种底色、三个转场（钻进标签、拉远、其余淡入）。
 import * as M from './model.js';
 import {createTrain, renderResult} from './train.js';
+import {mountPaper} from './handwriting.js';
 import {renderHistory} from './history.js';
 import {nameHTML} from './reading.js';
 import {hasVideo, videoTag, videoCount} from './video.js';
@@ -29,6 +30,7 @@ const notice = message => { const el = $('appNotice'); el.textContent = message;
 const historyCtx = {report: id => go('result/' + encodeURIComponent(id)), resume: resumeRound, disc: () => go('disc')};
 const train = createTrain($('roomTrain'), {
   reduced,
+  mountHandwriting: mountPaper,
   exit: () => go('disc'),
   finish(r) { lastRound = r; justFinished = true; pendingCuts = r.cuts; rememberRound(''); go('result/' + encodeURIComponent(r.id)); }
 });

@@ -144,9 +144,11 @@ export function createTrain(root, ctx) {
       }
       if (questionNumber() >= round.size) return finish();
       const focusNext = document.activeElement === root.querySelector('[data-act=next]');
+      const focusPaper = !!document.activeElement?.closest?.('[data-handwriting-paper]');
       round.checked++;
       setQuestion(); render();
       if (focusNext) root.querySelector('[data-act=next]')?.focus({preventScroll: true});
+      else if (focusPaper) root.querySelector('[data-handwriting-paper] canvas')?.focus({preventScroll: true});
       return;
     }
     if (round.phase !== 'feedback') return;
@@ -279,10 +281,11 @@ export function createTrain(root, ctx) {
       `<i data-s="${i < round.done.length ? (round.done[i].result.score === 4 ? 'ok' : 'miss') : i === n - 1 ? 'now' : ''}"></i>`).join('')}</span>`;
   }
   function handwritingHTML() {
-    return `<section data-handwriting>
-      <div data-handwriting-paper></div>
-      <div data-handwriting-answer hidden></div>
-      <footer class="tr-foot"><button type="button" class="next" data-act="next" aria-keyshortcuts="Enter">${tr('下一步')}</button></footer>
+    const last = questionNumber() >= round.size;
+    return `<section class="hw" data-handwriting>
+      <div class="hw-paper" data-handwriting-paper></div>
+      <div class="hw-answer" data-handwriting-answer hidden></div>
+      <footer class="tr-foot"><span class="keys hw-keys"><span class="hw-when-answer">${tr('写完核对答案 · 空格 再听')}</span><span class="hw-when-check">${tr(last ? '对照完回到唱片页 · 空格 再听' : '对照完进入下一首 · 空格 再听')}</span></span><button type="button" class="next" data-act="next" aria-keyshortcuts="Enter">${tr('下一步')}<kbd>Enter</kbd></button></footer>
     </section>`;
   }
   function unmountHandwriting() {
@@ -293,13 +296,26 @@ export function createTrain(root, ctx) {
     const answer = root.querySelector('[data-handwriting-answer]'), track = round.question.track;
     round.phase = 'check';
     root.dataset.phase = 'check';
-    answer.innerHTML = `<dl>${FIELDS.map(({key}) => `<div data-answer-field="${key}"><dt>${M.FIELD_NAMES[key]}</dt><dd>${
-      key === 'year' ? esc(track.year) : nameHTML(track, key, key === 'song' ? M.titleOf(track) : undefined)
-    }</dd></div>`).join('')}</dl>
-      <p>${join(M.lectureIds(track).map(id => tr('第 {l} 讲', {l: id})))}</p>
-      ${courseNoteHTML(track)}`;
+    const cover = M.coverOf(track);
+    answer.innerHTML = `<div class="hw-key">
+        <dl class="hw-fields">${FIELDS.map(({key}) => `<div data-answer-field="${key}"><dt>${M.FIELD_NAMES[key]}</dt><dd>${
+          key === 'year' ? esc(track.year) : nameHTML(track, key, key === 'song' ? M.titleOf(track) : undefined)
+        }</dd></div>`).join('')}</dl>
+        ${cover ? `<img class="hw-cover" data-shape="${cover.shape}" src="${cover.url}" alt="${tr('{s} 的封面', {s: esc(track.song)})}" width="${cover.w}" height="${cover.h}">` : ''}
+      </div>
+      <p class="hw-lec">${join(M.lectureIds(track).map(id => tr('第 {l} 讲', {l: id})))}</p>
+      ${courseNoteHTML(track, 'course-note hw-note')}`;
     answer.dataset.track = track.id;
     answer.hidden = false;
+    // 答案在纸卷下面，常在屏幕外：把答案顶端往上带到屏幕中间，上面还看得到自己写的后半截。
+    // 宽屏最多滚到播放器贴着顶栏（还能随手再听）；手机上屏幕矮，优先露出答案。
+    const top = answer.getBoundingClientRect().top;
+    let by = top > innerHeight * .72 ? top - innerHeight * .45 : 0;
+    if (by > 0 && !matchMedia('(max-width:860px)').matches) {
+      const groove = root.querySelector('.groove'), bar = document.querySelector('.top');
+      if (groove) by = Math.min(by, groove.getBoundingClientRect().top - (bar ? bar.getBoundingClientRect().bottom : 0) - 6);
+    }
+    if (by > 0) scrollBy({top: by, behavior: ctx.reduced?.() ? 'auto' : 'smooth'});
   }
   function render() {
     if (!round) return;
@@ -805,7 +821,7 @@ export function createTrain(root, ctx) {
     if (e.target.closest?.('.fb-video')) return;   // 焦点在课件视频上：空格、回车、方向键都交给视频
     const digit = /^(?:Digit|Numpad)([0-4])$/.exec(e.code || '')?.[1];
     const k = digit ?? e.key;
-    if (k === ' ') { if (!e.target.closest('.tr-back,.tr-end,.tr-cards,.submit,.next,.g-play')) { toggle(); e.preventDefault(); } return; }
+    if (k === ' ') { if (!e.target.closest('.tr-back,.tr-end,.tr-cards,.submit,.next,.g-play,[data-hw]')) { toggle(); e.preventDefault(); } return; }
     if (isHandwriting()) return;
     if (round.phase === 'feedback') {
       if (k === 'Escape' && recall) { leaveRecall(); e.preventDefault(); }

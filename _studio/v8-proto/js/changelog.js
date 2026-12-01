@@ -7,6 +7,9 @@
 // 老用户打开网站时，左下角会出现一次这条更新的小纸条；新用户只看上手指南，不打扰。
 // 新的小设计加到 DESIGNS 里，since 写这次更新的 v，更新说明里会标「新」。
 export const RELEASES = [
+  {v: '2026-12-01b', title: {zh: '横屏手写纸卷', ko: '가로 화면의 손글씨 답안지', en: 'Handwriting in landscape'}, items: [
+    {t: 'fix', text: {zh: '手机横屏时，「下一步」随纸卷一起滚动，最下面一行可以正常书写。', ko: '휴대폰을 가로로 돌리면 「다음」 버튼이 답안지와 함께 스크롤되어 맨 아래 줄에도 쓸 수 있습니다.', en: 'On phones in landscape, Next scrolls with the writing area so you can write on the bottom line.'}}
+  ]},
   {v: '2026-12-01', title: {zh: '听辨新增手写作答', ko: '듣기 연습에 손글씨 답안 추가', en: 'Handwriting in listening practice'}, items: [
     {t: 'new', text: {zh: '边听边写下歌名、年份、音乐家和风格。可以用自己的纸笔，也可以在屏幕上的纸卷里写。点「下一步」原地对照答案，再点一次换歌。手写用于自查。', ko: '곡을 들으며 곡명, 연도, 음악가, 장르를 적어 보세요. 내 종이에 쓰거나 화면 위 답안지에 쓸 수 있어요. 「다음」을 한 번 누르면 정답을 확인하고, 한 번 더 누르면 다음 곡으로 넘어갑니다. 손글씨 답안은 스스로 확인하는 연습입니다.', en: 'As you listen, write down the song, year, artist, and style. Use your own paper or write on the page. Press Next to check the answers in place, then press it again for the next song. Handwriting is a self-check exercise.'}}
   ]},

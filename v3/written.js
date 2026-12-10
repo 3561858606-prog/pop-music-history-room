@@ -1,8 +1,8 @@
 import { FIELDS, NOT_HEARD, valueFor, hasAnswer } from './core.js';
 
-import { normalizeAnswer, styleNames } from './style-names.js';
+import { normalizeAnswer, acceptedStyleNames } from './style-names.js?v=20261211b';
 
-export { normalizeAnswer } from './style-names.js';
+export { normalizeAnswer } from './style-names.js?v=20261211b';
 const parts = value => String(value || '').split(/\s+·\s+/).filter(v => v && !/课件|韩国爵士歌曲/.test(v));
 const songAliases = {
   t14: ["It Don't Mean a Thing"],
@@ -23,8 +23,7 @@ export function writtenCandidates(track, field, styles, allTracks = []) {
     const aliases = (track.aliases || []).filter(a => !artistNames.includes(normalizeAnswer(a)));
     return [track.song, ...parts(track.songKo), ...aliases, ...(songAliases[track.id] || [])];
   }
-  const style = styles.find(s => s.id === track.style);
-  return [...styleNames(style), ...(track.courseStyles || [])];
+  return acceptedStyleNames(track, id => styles.find(style => style.id === id));
 }
 
 export function gradeWritten(track, answers, styles, allTracks = []) {

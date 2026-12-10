@@ -17,6 +17,7 @@ export const KO = {
   '课件注记': '강의 자료 메모', '评分年 {y}': '채점 연도 {y}', '录音年份未定': '녹음 연도 미확정', '录音 {y}': '녹음 {y}',
   '评分年': '채점 연도', '录音发行': '녹음 발매', '本题版本': '이 문제의 버전', '尚未确认': '아직 확인되지 않음', '同评分年': '채점 연도와 같음',
   '课件注记目前只有中文。': '강의 자료 메모는 지금은 중국어로만 있습니다.',
+  '风格出处': '장르 출처',
   // 课程数字由数据计算（2026-11-20 起有第 8 讲）
   '{t} 首 · {k} 讲 · 刻满 {n} 圈': '{t}곡 · {k}강 · 다 새긴 바퀴 {n}',
   '范围：全部 {k} 讲': '범위: {k}강 전체', 'SIDE A · {k} 讲': 'SIDE A · {k}강', '全部 {k} 讲': '{k}강 전체',
@@ -219,6 +220,7 @@ export const EN = {
   '课件注记': 'Course note', '评分年 {y}': 'Graded as {y}', '录音年份未定': 'recording year unconfirmed', '录音 {y}': 'recorded {y}',
   '评分年': 'Graded year', '录音发行': 'Recording released', '本题版本': 'Version used', '尚未确认': 'Not yet confirmed', '同评分年': 'Same as graded year',
   '课件注记目前只有中文。': 'Course notes are only in Chinese for now.',
+  '风格出处': 'Genre source',
   // Course numbers come from the data (lecture 8 added 2026-11-20)
   '{t} 首 · {k} 讲 · 刻满 {n} 圈': '{t} songs · {k} lectures · {n} fully cut',
   '范围：全部 {k} 讲': 'Range: all {k} lectures', 'SIDE A · {k} 讲': 'SIDE A · {k} lectures', '全部 {k} 讲': 'All {k} lectures',

@@ -4,7 +4,13 @@ export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', 
 
 export function aliasesHTML(track, field, exclude = []) {
   const names = M.aliasesOf(track, field, exclude);
-  return names.length ? `<small class="name-aliases" title="${t('其它可用写法')}">${names.map(esc).join(' / ')}</small>` : '';
+  if (!names.length) return '';
+  const remaining = new Set(names);
+  const translations = field === 'style' ? (track.courseStyleTerms || []).map(({label, sub, ko}) =>
+    [label, sub, ko].filter(name => remaining.delete(name)).map(esc).join(' · ')
+  ).filter(Boolean) : [];
+  const labels = [...remaining].map(esc).concat(translations);
+  return `<small class="name-aliases" title="${t('其它可用写法')}">${labels.join(' / ')}</small>`;
 }
 export function nameHTML(track, field, main) {
   const label = main ?? (field === 'style' ? M.styleOf(track).label : track[field]);
@@ -13,16 +19,16 @@ export function nameHTML(track, field, main) {
 // 每个选项只展示它自己的别名，不借用当前正确答案的曲目资料。
 export function optionAliasesHTML(field, option) {
   if (field === 'year') return '';
+  if (field === 'style') return aliasesHTML({style:option.value}, field, [option.label]);
   const track = M.tracks.find(t => String(t[field]) === option.value);
-  if (!track) return '';
-  const optionTrack = field === 'style' ? {...track, courseStyles: []} : track;
-  return aliasesHTML(optionTrack, field, [option.label]);
+  return track ? aliasesHTML(track, field, [option.label]) : '';
 }
 /* 课件注记：评分年按什么口径、录音本身哪年发行、这一题用的是哪个版本。只在揭晓之后（答后反馈）和不考试的地方（唱片页贴近）出现。
    口径有分歧时（录音年份未定，或与评分年不同）默认展开，其余收起，不打扰读故事。 */
 export function courseNoteHTML(track, className = 'course-note', open = null) {
   const basis = String(track.yearBasis || '').trim(), note = String(track.note || '').trim();
-  if (!basis && !note) return '';
+  const styleSource = track.styleSource;
+  if (!basis && !note && !styleSource) return '';
   const hasRel = Object.hasOwn(track, 'releaseYear'), rel = track.releaseYear;
   const differ = hasRel && (rel == null || rel !== track.year);
   const relText = !hasRel ? '' : rel == null ? t('尚未确认') : rel === track.year ? t('同评分年') : String(rel);
@@ -36,8 +42,9 @@ export function courseNoteHTML(track, className = 'course-note', open = null) {
       ${hasRel ? `<div${differ ? ' data-differ' : ''}><dt>${t('录音发行')}</dt><dd>${esc(relText)}</dd></div>` : ''}
       ${track.versionLabel ? `<div><dt>${t('本题版本')}</dt><dd lang="zh">${esc(track.versionLabel)}</dd></div>` : ''}
     </dl>
-    ${LANG === 'zh' ? '' : `<p class="story-lang" lang="zh">${t('课件注记目前只有中文。')}</p>`}
+    ${LANG === 'zh' || !body.length ? '' : `<p class="story-lang" lang="zh">${t('课件注记目前只有中文。')}</p>`}
     ${body.map(x => `<p class="cn-text" lang="zh">${esc(x)}</p>`).join('')}
+    ${styleSource ? `<p class="cn-text">${t('风格出处')} · <a href="${esc(styleSource.url)}" target="_blank" rel="noopener noreferrer">${esc(styleSource.label)}</a></p>` : ''}
   </details>`;
 }
 // 按曲目放长读：长读还在后台载入时先占个位，载入后原地补上，不重画整块。

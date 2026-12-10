@@ -4,6 +4,7 @@ import { createArchive } from './archive-ui.js';
 import { coverFor, MISSING, KIND, RELATION } from './covers.js';
 import { storyFor } from './stories.js';
 import { gradeWritten } from './written.js';
+import { preferredStyleId } from './style-names.js?v=20261211b';
 import { catalog, courseMediaUrl } from './catalog.js';
 import { createViewportNavigator } from './viewport.js';
 import { appearancesFor, canonicalLegacy, canonicalPending, canonicalReport, backupBeforeCatalogMerge } from './track-model.js';
@@ -23,7 +24,7 @@ const timeText = seconds => {
   const value = Math.max(0, Math.floor(Number(seconds) || 0));
   return Math.floor(value / 60) + ':' + String(value % 60).padStart(2, '0');
 };
-const styleFor = t => catalog.styles.find(s => s.id === t.style) || {label:t.style||'未注明',ko:''};
+const styleFor = t => catalog.styles.find(s => s.id === preferredStyleId(t)) || {label:t.style||'未注明',ko:''};
 let archive = null;
 let rooms = null;
 const leaseKey = 'fat-fish-music-active-v2';

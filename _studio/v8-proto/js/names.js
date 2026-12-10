@@ -1,5 +1,6 @@
 // 显示与填空共用同一套可接受写法；沿用课程评分，不做模糊匹配。
 import {writtenCandidates, normalizeAnswer, gradeWritten as gradeCourseWritten} from '../../../v3/written.js';
+import {preferredStyleId} from '../../../v3/style-names.js?v=20261211b';
 
 // 课件保留旧题名，补上后来通行的同一作品题名。
 const SONG_NAMES = {t18: ['황성옛터']};
@@ -9,7 +10,7 @@ export function candidateNames(track, field, styles, allTracks) {
   return writtenCandidates(withNames(track), field, styles, allTracks).filter(Boolean);
 }
 export function alternateNames(track, field, styles, allTracks, exclude = []) {
-  const primary = field === 'style' ? styles.find(s => s.id === track.style)?.label : track[field];
+  const primary = field === 'style' ? styles.find(s => s.id === preferredStyleId(track))?.label : track[field];
   const seen = new Set([primary, ...exclude].map(normalizeAnswer));
   const names = candidateNames(track, field, styles, allTracks).filter(name => {
     const key = normalizeAnswer(name);
@@ -22,10 +23,9 @@ export function alternateNames(track, field, styles, allTracks, exclude = []) {
     const parts = name.split(/\s+·\s+/);
     return parts.length === 1 || !parts.every(p => seen.has(normalizeAnswer(p)));
   });
-  // Keep the exact course notation visible even when the grader normalizes it
-  // to another spelling that is already displayed.
-  return [...visible, ...(track.courseStyles || []).filter(name =>
-    name !== primary && !exclude.includes(name) && !visible.includes(name))];
+  // Keep printed spellings visible even when the grader normalizes them.
+  return [...new Set([...visible, ...(track.courseStyles || []).filter(name =>
+    name !== primary && !exclude.includes(name))])];
 }
 // 订正时核对一项：和填空题同一套可接受写法，年份要四位准确。
 export function checkField(track, field, raw, styles, allTracks) {

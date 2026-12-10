@@ -7,6 +7,9 @@
 // 老用户打开网站时，左下角会出现一次这条更新的小纸条；新用户只看上手指南，不打扰。
 // 新的小设计加到 DESIGNS 里，since 写这次更新的 v，更新说明里会标「新」。
 export const RELEASES = [
+  {v: '2026-12-11b', title: {zh: '风格标签补齐三语', ko: '장르 표기의 세 언어 지원', en: 'Genre labels in three languages'}, items: [
+    {t: 'fix', text: {zh: '课件风格接受中、韩、英三种写法，主标签优先采用可靠资料对具体录音的归类。', ko: '강의 자료의 장르를 중국어·한국어·영어로 답할 수 있습니다. 기본 표기는 해당 녹음에 대한 신뢰할 수 있는 자료를 우선합니다.', en: 'Course genres can be entered in Chinese, Korean or English. Primary genre labels use reliable sources about the recording.'}}
+  ]},
   {v: '2026-12-11', title: {zh: '复核课件风格写法', ko: '강의 자료의 장르 표기 재확인', en: 'Course genre labels reviewed'}, items: [
     {t: 'fix', text: {zh: '补上「포스트 펑크」「앨범 성향의 록」等写法。继续旧轮次时，已有选项中的课件别称也能判对。', ko: '‘포스트 펑크’, ‘앨범 성향의 록’ 등의 표기를 추가했습니다. 이전 회차를 이어 할 때 기존 선택지의 강의 자료 별칭도 정답으로 인정합니다.', en: 'Added slide terms including Post-Punk and the Korean wording for AOR. Resumed rounds also accept valid course aliases among saved choices.'}}
   ]},

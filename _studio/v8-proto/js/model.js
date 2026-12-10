@@ -9,6 +9,7 @@ import {PROTO_COVERS} from './cover-overrides.js';
 import {status, KEYS, emptyMemory, record, migrate} from '../../../v3/memory.js';
 import {appearancesFor} from '../../../v3/track-model.js';
 import {restoreDeckSelection} from '../../../v3/core.js';
+import {preferredStyleId} from '../../../v3/style-names.js?v=20261211b';
 import {LearningStore, uid} from './store.js';
 import {alternateNames} from './names.js';
 import {t, t as tr, LANG} from './i18n.js';
@@ -89,7 +90,7 @@ export const lectures = catalog.lectures;
 export const lectureIds = t => appearancesFor(t).map(a => a.deck);
 const LECTURE_EN = {1: 'Concepts and Origins', 2: 'The 1920s (1)', 3: 'The 1920s (2)', 4: 'The Swing Era', 5: 'Popular Music after WWII', 6: 'Rock and Roll', 7: 'The 1960s: Rock and Soul'};
 export const lectureLabel = id => { const l = lectures.find(x => x.id === id); return !l ? '' : LANG === 'ko' ? l.ko || l.label : LANG === 'en' ? l.en || LECTURE_EN[id] || l.label : l.label; };
-export const styleOf = t => catalog.styles.find(s => s.id === t.style) || {label: t.style, sub: '', ko: ''};
+export const styleOf = t => catalog.styles.find(s => s.id === preferredStyleId(t)) || {label: t.style, sub: '', ko: ''};
 export const aliasesOf = (t, field, exclude = []) => alternateNames(t, field, catalog.styles, tracks, exclude);
 // 页面上用 480px 的轻量封面（img-lite/，scripts/make-cover-lite.mjs 生成）；原图地址留在 full。
 const coverPath = c => String(c.url || 'v3/' + c.img).replace(/^\/+/, '');

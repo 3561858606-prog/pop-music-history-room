@@ -1,4 +1,5 @@
-import {courseStylesByTrack} from './course-styles.js';
+import {courseStylesByTrack, courseStyleTermsByTrack} from './course-styles.js?v=20261211b';
+import {preferredStyles, preferredStyleReferences} from './preferred-styles.js';
 import {lecture8, lecture8Styles, lecture8Tracks} from './lecture8.js';
 import {lecture9, lecture9Styles, lecture9Tracks} from './lecture9.js';
 import {lecture10, lecture10Styles, lecture10Tracks} from './lecture10.js';
@@ -2386,7 +2387,17 @@ export const catalog = {
   }
 };
 
+catalog.styles.push(...preferredStyles);
 for (const track of catalog.tracks) {
   const labels = courseStylesByTrack[track.id];
-  if (labels) track.courseStyles = labels;
+  if (labels) {
+    track.courseStyles = labels;
+    track.courseStyleTerms = courseStyleTermsByTrack[track.id];
+  }
+  const reference = preferredStyleReferences[track.id];
+  if (reference) {
+    const {style, label, url} = reference;
+    if (style) track.preferredStyle = style;
+    track.styleSource = {label, url};
+  }
 }

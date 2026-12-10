@@ -4,7 +4,7 @@ import {createTrain, renderResult} from './train.js';
 import {mountPaper} from './handwriting.js';
 import {renderHistory} from './history.js';
 import {nameHTML} from './reading.js';
-import {normalizeAnswer} from '../../../v3/style-names.js';
+import {acceptedStyleNames, normalizeAnswer} from '../../../v3/style-names.js?v=20261211b';
 import {hasVideo, videoTag, videoCount} from './video.js';
 import {t as tr, join, applyStatic} from './i18n.js';
 import {discBgm, finishBgmStartup} from './bgm-start.js';
@@ -169,6 +169,7 @@ async function resumeRound(id) {
 
 /* ---------- 目录：搜索和筛选，高效的那一层 ---------- */
 const cat = {q: '', filter: 'all'};
+const stylesById = new Map(M.catalog.styles.map(style => [style.id, style]));
 const FILTERS = [['all', tr('全部')], ['open', tr('还没刻满')], ['year', tr('年份没记住')], ['new', tr('还没听过')], ['video', tr('有视频')]];
 function renderCatalog() {
   $('catFilters').innerHTML = FILTERS.map(([k, label]) => `<button data-f="${k}" aria-pressed="${cat.filter === k}"${k === 'video' ? ' class="f-video"' : ''}>${k === 'video' ? `<i aria-hidden="true"></i>${label}<span>${videoCount}</span>` : label}</button>`).join('');
@@ -181,15 +182,16 @@ function renderCatalog() {
     if (cat.filter === 'new' && l.some(v => v > 0)) return false;
     if (cat.filter === 'video' && !hasVideo(t.id)) return false;
     if (!q) return true;
-    if (courseQuery && t.courseStyles?.some(name => normalizeAnswer(name).includes(courseQuery))) return true;
-    const s = M.styleOf(t);
-    return [t.song, t.artist, t.songKo, t.artistKo, t.year, s.label, s.sub, hasVideo(t.id) ? '视频 video 비디오 영상' : '', ...['song', 'artist', 'style'].flatMap(k => M.aliasesOf(t, k))].join(' ').toLocaleLowerCase().includes(q);
+    const styles = acceptedStyleNames(t, id => stylesById.get(id));
+    if (courseQuery && styles.some(name => normalizeAnswer(name).includes(courseQuery))) return true;
+    return [t.song, t.artist, t.songKo, t.artistKo, t.year, ...styles, hasVideo(t.id) ? '视频 video 비디오 영상' : '',
+      ...['song', 'artist'].flatMap(k => M.aliasesOf(t, k))].join(' ').toLocaleLowerCase().includes(q);
   };
   let shown = 0;
   $('catBody').innerHTML = M.bands.map(b => {
     const rows = b.ids.map(id => M.byId.get(id)).filter(keep); if (!rows.length) return '';
     shown += rows.length;
-    return `<section class="cat-band"><h2><b>${b.label}</b><span>${tr('{n} 首', {n: rows.length})}</span></h2><ol>${rows.map(t => { const l = M.lanesOf(t.id), s = M.styleOf(t);
+    return `<section class="cat-band"><h2><b>${b.label}</b><span>${tr('{n} 首', {n: rows.length})}</span></h2><ol>${rows.map(t => { const l = M.lanesOf(t.id);
       // 「视频」标签紧跟主名，别写仍在下一行
       const title = nameHTML(t, 'song', M.titleOf(t)).replace('</span>', '</span>' + videoTag(t.id));
       return `<li><button data-song="${t.id}"><i>${t.year}</i><b>${title}</b><span class="c-artist">${nameHTML(t, 'artist')}</span><span class="c-style">${nameHTML(t, 'style')}</span><span class="c-lec">${tr('第 {l} 讲', {l: join(M.lectureIds(t))})}</span>

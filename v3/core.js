@@ -1,5 +1,5 @@
 import { appearancesFor, canonicalIds } from './track-model.js';
-import { normalizeAnswer, styleNames } from './style-names.js';
+import { acceptedStyleNames, normalizeAnswer, preferredStyleId, styleNames } from './style-names.js?v=20261211b';
 export const FIELDS = [
   { key: 'song', label: '歌曲名称', ko: '곡명', number: '01' },
   { key: 'year', label: '年份', ko: '연도', number: '02' },
@@ -23,7 +23,7 @@ export function shuffle(items, random = Math.random) {
 }
 
 export function valueFor(track, field) {
-  return String(track[field]);
+  return String(field === 'style' ? preferredStyleId(track) : track[field]);
 }
 
 // Old versions saved only selected IDs. Their complete catalog had four lectures.
@@ -53,18 +53,14 @@ function optionFor(track, field, stylesById) {
   return { value, label: style.label, sub: style.sub + ' · ' + style.ko };
 }
 
-function courseStyleKeys(track) {
-  return new Set((track.courseStyles || []).map(normalizeAnswer));
-}
-
-function matchesCourseStyle(style, keys) {
+function matchesStyle(style, keys) {
   return !!style && keys.size > 0 && styleNames(style).some(name => keys.has(normalizeAnswer(name)));
 }
 
 export function buildQuestion(track, pool, allTracks, styles, random = Math.random) {
   const options = {};
-  const courseStyles = courseStyleKeys(track);
   const stylesById = new Map(styles.map(style => [style.id, style]));
+  const acceptedStyles = new Set(acceptedStyleNames(track, id => stylesById.get(id)).map(normalizeAnswer));
   for (const { key } of FIELDS) {
     const answer = valueFor(track, key);
     const candidates = new Map();
@@ -75,7 +71,7 @@ export function buildQuestion(track, pool, allTracks, styles, random = Math.rand
     for (const candidate of [...preferred, ...fallback]) {
       const value = valueFor(candidate, key);
       if (value === answer || candidates.has(value)) continue;
-      if (key === 'style' && matchesCourseStyle(stylesById.get(value), courseStyles)) continue;
+      if (key === 'style' && matchesStyle(stylesById.get(value), acceptedStyles)) continue;
       candidates.set(value, optionFor(candidate, key, stylesById));
       if (candidates.size === 3) break;
     }
@@ -89,8 +85,9 @@ export function buildQuestion(track, pool, allTracks, styles, random = Math.rand
 export function gradeQuestion(track, answers, styles = []) {
   if (FIELDS.some(({ key }) => !hasAnswer(answers[key]))) throw new Error('Complete all four fields first.');
   // An unfinished round keeps its original choice buttons when restored.
-  const chosenStyle = styles.find(style => style.id === answers.style);
-  const alternateStyleCorrect = matchesCourseStyle(chosenStyle, courseStyleKeys(track));
+  const styleById = id => styles.find(style => style.id === id);
+  const alternateStyleCorrect = answers.style === track.style || matchesStyle(styleById(answers.style),
+    new Set(acceptedStyleNames(track, styleById).map(normalizeAnswer)));
   const fields = FIELDS.map(({ key, label }) => ({
     key, label, chosen: answers[key], correct: valueFor(track, key),
     isCorrect: answers[key] === valueFor(track, key) || (key === 'style' && alternateStyleCorrect),

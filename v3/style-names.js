@@ -26,5 +26,15 @@ const styleAliases = {
 
 export function styleNames(style) {
   return [style.label, style.sub, style.ko, ...style.label.split(/\s*[\/·]\s*/),
-    ...parts(style.sub), ...parts(style.ko), ...(styleAliases[style.id] || [])];
+    ...parts(style.sub), ...parts(style.ko), ...(style.aliases || []), ...(styleAliases[style.id] || [])];
+}
+
+// Keep the original style ID for saved work and the site's style families.
+export const preferredStyleId = track => track.preferredStyle || track.style;
+
+export function acceptedStyleNames(track, styleById) {
+  const primary = preferredStyleId(track);
+  const styles = [styleById(primary)];
+  if (primary !== track.style) styles.push(styleById(track.style));
+  return [...styles.filter(Boolean).flatMap(styleNames), ...(track.courseStyles || [])];
 }

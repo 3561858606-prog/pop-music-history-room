@@ -162,7 +162,9 @@ export function createTrain(root, ctx) {
     operating = true; saveUI();
     await tail;
     const q = round.question;
-    const result = round.questionType === 'written' ? gradeWritten(q.track, round.answers, M.catalog.styles, M.catalog.tracks) : gradeQuestion(q.track, round.answers);
+    const result = round.questionType === 'written'
+      ? gradeWritten(q.track, round.answers, M.catalog.styles, M.catalog.tracks)
+      : gradeQuestion(q.track, round.answers, M.catalog.styles);
     const entry = {sessionId: round.id, sessionKind: 'v8-proto', eventId: q.eventId, id: q.track.id,
       time: new Date().toISOString(), questionType: round.questionType, fields: result.fields};
     const cut = M.previewAnswer(entry), previous = round.cuts.get(q.track.id);

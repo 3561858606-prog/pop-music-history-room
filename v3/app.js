@@ -526,7 +526,9 @@ function submitQuestion(event) {
     toast('还差几项，请逐项作答或选择「不知道」后再提交。');
     return;
   }
-  result = questionType === 'written' ? gradeWritten(question.track, answers, catalog.styles, catalog.tracks) : gradeQuestion(question.track, answers);
+  result = questionType === 'written'
+    ? gradeWritten(question.track, answers, catalog.styles, catalog.tracks)
+    : gradeQuestion(question.track, answers, catalog.styles);
   sessionAnswered++;
   const t = question.track;
   const prior = wrongIds.has(t.id);

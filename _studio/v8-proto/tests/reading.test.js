@@ -1,6 +1,6 @@
 import * as M from '../js/model.js';
 import {gradeWritten, checkField} from '../js/names.js';
-import {buildQuestion} from '../../../v3/core.js';
+import {buildQuestion, gradeQuestion} from '../../../v3/core.js';
 import {normalizeAnswer, styleNames} from '../../../v3/style-names.js';
 import {nameHTML, optionAliasesHTML, storyHTML, courseNoteHTML} from '../js/reading.js';
 import {createTrain} from '../js/train.js';
@@ -21,7 +21,9 @@ await test('全部曲目显示的每个别写都能通过相同字段的填空�
 });
 await test('课件风格原文保留，填空、订正和选择题使用一致的范围',()=>{
  for(const [id,label] of [['t09','포크 블루스'],['t53','Folk Blues'],['t65','샌프란시스코 록'],['t76','블루스 록'],
-   ['t90','건전가요'],['t91','어반포크'],['t102','하드록/ 헤비메탈'],['t109','힙합 (Hip Hop)'],
+   ['t06','틴 팬 앨리 (Tin Pan Alley)'],['t12','캔자스시티 사운드'],['t27','아프로-쿠반 음악'],
+   ['t81','트래디셔날 팝'],['t90','건전가요'],['t91','어반포크'],['t97','앨범 성향의 록'],
+   ['t102','하드록/ 헤비메탈'],['t106','포스트 펑크'],['t109','힙합 (Hip Hop)'],['t110','1970년대 트로트'],
    ['t114','1970년대 K–팝'],['t119','트로트-록']]){
   const track=M.byId.get(id);
   assert(track.courseStyles.includes(label),id+'缺少课件原文');
@@ -40,6 +42,18 @@ await test('课件风格原文保留，填空、订正和选择题使用一致�
  }
  assert(!optionAliasesHTML('style',{value:'hard-rock-heavy-metal',label:'Hard Rock / Heavy Metal'}).includes('하드록/ 헤비메탈'),
   '风格选项泄漏了曲目的课件专属信息');
+});
+await test('旧轮次已保存的风格选项接受课件别称，录音版本的风格仍分别判断',()=>{
+ const track=M.byId.get('t87'),styles=M.catalog.styles;
+ const answers={song:track.song,year:String(track.year),artist:track.artist,style:'korean-pop-1960s'};
+ assert(gradeQuestion(track,answers,styles).score===4,'旧选项没有接受课件风格');
+ assert(gradeQuestion(track,{...answers,style:'disco'},styles).score===3,'不相关选项被误判为正确');
+ for(const [id,accepted,rejected] of [['t31','일렉트릭 블루스','커버버전 로큰롤'],
+   ['t56','커버버전 로큰롤','일렉트릭 블루스'],['t79','어반 포크','포크 록']]){
+  const version=M.byId.get(id);
+  assert(checkField(version,'style',accepted,styles,M.tracks),id+'漏掉本版本风格');
+  assert(!checkField(version,'style',rejected,styles,M.tracks),id+'混用其他录音版本的风格');
+ }
 });
 await test('音乐家别名不会混进歌名，通行题名可用且不接受近似错字',()=>{
  const t=M.byId.get('t27');assert(!M.aliasesOf(t,'song').some(v=>/Prado/.test(v)),'歌名混入歌手');

@@ -7,6 +7,9 @@
 // 老用户打开网站时，左下角会出现一次这条更新的小纸条；新用户只看上手指南，不打扰。
 // 新的小设计加到 DESIGNS 里，since 写这次更新的 v，更新说明里会标「新」。
 export const RELEASES = [
+  {v: '2026-12-10', title: {zh: '补齐课件风格写法', ko: '강의 자료의 장르 표기 추가', en: 'Course genre labels'}, items: [
+    {t: 'fix', text: {zh: '目录和答案补上课件里的风格写法，填空和订正也接受这些写法。', ko: '목록과 정답에 강의 자료의 장르 표기를 추가했습니다. 빈칸과 오답 고치기에서도 이 표기를 정답으로 인정합니다.', en: 'The catalog and answers show additional genre labels from the slides. Fill-in and correction exercises accept these labels.'}}
+  ]},
   {v: '2026-12-01c', title: {zh: '第 10 讲 · 1970 年代大众音乐（二）', ko: '10강 · 1970년대 대중음악 (2)', en: 'Lecture 10 · Popular Music of the 1970s (2)'}, items: [
     {t: 'new', text: {zh: '第 10 讲加入 19 道听辨题，附逐曲故事和《The Message》课件视频。全站共 10 讲、119 首，年份延伸至 1982。', ko: '10강에 청음 문제 19개, 곡별 이야기와 「The Message」 강의 영상을 추가했습니다. 전체 10강 119곡이며, 범위는 1982년까지입니다.', en: 'Lecture 10 adds 19 listening questions, song histories and the course video for “The Message.” The room now holds 119 tracks across 10 lectures, through 1982.'}},
     {t: 'fix', text: {zh: '手机横屏时，页面两侧的文字和按钮不再被灵动岛或刘海挡住，提示文字也不会突然变大。', ko: '휴대폰을 가로로 돌려도 화면 양쪽의 글자와 버튼이 다이내믹 아일랜드나 노치에 가려지지 않고, 안내 문구가 갑자기 커지지도 않습니다.', en: 'On phones in landscape, text and buttons along the sides are no longer hidden behind the Dynamic Island or notch, and hint text no longer jumps to a larger size.'}}

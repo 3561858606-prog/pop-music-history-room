@@ -1,3 +1,4 @@
+import {courseStylesByTrack} from './course-styles.js';
 import {lecture8, lecture8Styles, lecture8Tracks} from './lecture8.js';
 import {lecture9, lecture9Styles, lecture9Tracks} from './lecture9.js';
 import {lecture10, lecture10Styles, lecture10Tracks} from './lecture10.js';
@@ -2384,3 +2385,8 @@ export const catalog = {
     }
   }
 };
+
+for (const track of catalog.tracks) {
+  const labels = courseStylesByTrack[track.id];
+  if (labels) track.courseStyles = labels;
+}

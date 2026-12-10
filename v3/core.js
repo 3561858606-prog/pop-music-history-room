@@ -1,4 +1,5 @@
 import { appearancesFor, canonicalIds } from './track-model.js';
+import { normalizeAnswer, styleNames } from './style-names.js';
 export const FIELDS = [
   { key: 'song', label: '歌曲名称', ko: '곡명', number: '01' },
   { key: 'year', label: '年份', ko: '연도', number: '02' },
@@ -42,18 +43,20 @@ export function filterTracks(tracks, decks, { verifiedOnly = false, wrongOnly = 
     (!verifiedOnly || !t.uncertainAudio) && (!wrongOnly || wrong.has(t.id)));
 }
 
-function optionFor(track, field, styles) {
+function optionFor(track, field, stylesById) {
   const value = valueFor(track, field);
   if (field === 'artist') return { value, label: track.artist, sub: track.artistKo };
   if (field === 'song') return { value, label: track.song, sub: track.songKo };
   if (field === 'year') return { value, label: value + ' 年', sub: Math.floor(track.year / 10) * 10 + '年代' };
-  const style = styles.find(s => s.id === value);
+  const style = stylesById.get(value);
   if (!style) throw new Error('Unknown style: ' + value);
   return { value, label: style.label, sub: style.sub + ' · ' + style.ko };
 }
 
 export function buildQuestion(track, pool, allTracks, styles, random = Math.random) {
   const options = {};
+  const courseStyles = new Set((track.courseStyles || []).map(normalizeAnswer));
+  const stylesById = new Map(styles.map(style => [style.id, style]));
   for (const { key } of FIELDS) {
     const answer = valueFor(track, key);
     const candidates = new Map();
@@ -63,12 +66,14 @@ export function buildQuestion(track, pool, allTracks, styles, random = Math.rand
     const fallback = shuffle(allTracks, random);
     for (const candidate of [...preferred, ...fallback]) {
       const value = valueFor(candidate, key);
-      if (value !== answer && !candidates.has(value)) {
-        candidates.set(value, optionFor(candidate, key, styles));
-      }
+      if (value === answer || candidates.has(value)) continue;
+      if (key === 'style' && courseStyles.size &&
+          styleNames(stylesById.get(value)).some(name => courseStyles.has(normalizeAnswer(name)))) continue;
+      candidates.set(value, optionFor(candidate, key, stylesById));
+      if (candidates.size === 3) break;
     }
     if (candidates.size < 3) throw new Error('Insufficient distractors for ' + key);
-    const choices = [optionFor(track, key, styles), ...[...candidates.values()].slice(0, 3)];
+    const choices = [optionFor(track, key, stylesById), ...candidates.values()];
     options[key] = shuffle(choices, random);
   }
   return { track, options };

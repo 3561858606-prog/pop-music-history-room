@@ -17,10 +17,15 @@ export function alternateNames(track, field, styles, allTracks, exclude = []) {
     seen.add(key); return true;
   });
   // 风格资料同时存有组合名与每个分项；分项已列出时，不再重复整组。
-  return field === 'style' ? names.filter(name => {
+  if (field !== 'style') return names;
+  const visible = names.filter(name => {
     const parts = name.split(/\s+·\s+/);
     return parts.length === 1 || !parts.every(p => seen.has(normalizeAnswer(p)));
-  }) : names;
+  });
+  // Keep the exact course notation visible even when the grader normalizes it
+  // to another spelling that is already displayed.
+  return [...visible, ...(track.courseStyles || []).filter(name =>
+    name !== primary && !exclude.includes(name) && !visible.includes(name))];
 }
 // 订正时核对一项：和填空题同一套可接受写法，年份要四位准确。
 export function checkField(track, field, raw, styles, allTracks) {

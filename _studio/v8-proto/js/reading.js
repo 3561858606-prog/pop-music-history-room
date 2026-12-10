@@ -14,7 +14,9 @@ export function nameHTML(track, field, main) {
 export function optionAliasesHTML(field, option) {
   if (field === 'year') return '';
   const track = M.tracks.find(t => String(t[field]) === option.value);
-  return track ? aliasesHTML(track, field, [option.label]) : '';
+  if (!track) return '';
+  const optionTrack = field === 'style' ? {...track, courseStyles: []} : track;
+  return aliasesHTML(optionTrack, field, [option.label]);
 }
 /* 课件注记：评分年按什么口径、录音本身哪年发行、这一题用的是哪个版本。只在揭晓之后（答后反馈）和不考试的地方（唱片页贴近）出现。
    口径有分歧时（录音年份未定，或与评分年不同）默认展开，其余收起，不打扰读故事。 */

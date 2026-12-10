@@ -1,5 +1,7 @@
 import * as M from '../js/model.js';
-import {gradeWritten} from '../js/names.js';
+import {gradeWritten, checkField} from '../js/names.js';
+import {buildQuestion} from '../../../v3/core.js';
+import {normalizeAnswer, styleNames} from '../../../v3/style-names.js';
 import {nameHTML, optionAliasesHTML, storyHTML, courseNoteHTML} from '../js/reading.js';
 import {createTrain} from '../js/train.js';
 await M.loadStories();   // 长读改成后台载入了，测试前先载入
@@ -16,6 +18,28 @@ await test('全部曲目显示的每个别写都能通过相同字段的填空�
   assert(result.score===4,`${t.id}/${field}/${name} 显示却不接受`);count++;
  }
  assert(count>300,'别名覆盖不足');
+});
+await test('课件风格原文保留，填空、订正和选择题使用一致的范围',()=>{
+ for(const [id,label] of [['t09','포크 블루스'],['t53','Folk Blues'],['t65','샌프란시스코 록'],['t76','블루스 록'],
+   ['t90','건전가요'],['t91','어반포크'],['t102','하드록/ 헤비메탈'],['t109','힙합 (Hip Hop)'],
+   ['t114','1970년대 K–팝'],['t119','트로트-록']]){
+  const track=M.byId.get(id);
+  assert(track.courseStyles.includes(label),id+'缺少课件原文');
+  assert(M.aliasesOf(track,'style').includes(label),id+'显示漏掉课件原文');
+  assert(checkField(track,'style',label,M.catalog.styles,M.tracks),id+'订正漏收');
+ }
+ for(const t of M.tracks.filter(track=>track.courseStyles?.length)){
+  const pool=M.tracks.filter(track=>track.deck===t.deck);
+  const accepted=new Set(t.courseStyles.map(normalizeAnswer));
+  const options=buildQuestion(t,pool,M.tracks,M.catalog.styles,()=>.5).options.style;
+  assert(options.length===4&&options.filter(o=>o.value===t.style).length===1,t.id+'选择风格选项数量错误');
+  for(const option of options.filter(o=>o.value!==t.style)){
+   const style=M.catalog.styles.find(s=>s.id===option.value);
+   assert(!styleNames(style).some(name=>accepted.has(normalizeAnswer(name))),t.id+'课件标签出现在风格干扰项');
+  }
+ }
+ assert(!optionAliasesHTML('style',{value:'hard-rock-heavy-metal',label:'Hard Rock / Heavy Metal'}).includes('하드록/ 헤비메탈'),
+  '风格选项泄漏了曲目的课件专属信息');
 });
 await test('音乐家别名不会混进歌名，通行题名可用且不接受近似错字',()=>{
  const t=M.byId.get('t27');assert(!M.aliasesOf(t,'song').some(v=>/Prado/.test(v)),'歌名混入歌手');

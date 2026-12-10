@@ -4,6 +4,7 @@ import {createTrain, renderResult} from './train.js';
 import {mountPaper} from './handwriting.js';
 import {renderHistory} from './history.js';
 import {nameHTML} from './reading.js';
+import {normalizeAnswer} from '../../../v3/style-names.js';
 import {hasVideo, videoTag, videoCount} from './video.js';
 import {t as tr, join, applyStatic} from './i18n.js';
 import {discBgm, finishBgmStartup} from './bgm-start.js';
@@ -172,6 +173,7 @@ const FILTERS = [['all', tr('全部')], ['open', tr('还没刻满')], ['year', t
 function renderCatalog() {
   $('catFilters').innerHTML = FILTERS.map(([k, label]) => `<button data-f="${k}" aria-pressed="${cat.filter === k}"${k === 'video' ? ' class="f-video"' : ''}>${k === 'video' ? `<i aria-hidden="true"></i>${label}<span>${videoCount}</span>` : label}</button>`).join('');
   const q = cat.q.trim().toLocaleLowerCase();
+  const courseQuery = normalizeAnswer(q);
   const keep = t => {
     const l = M.lanesOf(t.id);
     if (cat.filter === 'open' && l.every(v => v >= 1)) return false;
@@ -179,6 +181,7 @@ function renderCatalog() {
     if (cat.filter === 'new' && l.some(v => v > 0)) return false;
     if (cat.filter === 'video' && !hasVideo(t.id)) return false;
     if (!q) return true;
+    if (courseQuery && t.courseStyles?.some(name => normalizeAnswer(name).includes(courseQuery))) return true;
     const s = M.styleOf(t);
     return [t.song, t.artist, t.songKo, t.artistKo, t.year, s.label, s.sub, hasVideo(t.id) ? '视频 video 비디오 영상' : '', ...['song', 'artist', 'style'].flatMap(k => M.aliasesOf(t, k))].join(' ').toLocaleLowerCase().includes(q);
   };
